@@ -46,7 +46,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_010400) do
     t.bigint "challenge_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "completed"
+    t.boolean "completed", default: false
     t.index ["challenge_id"], name: "index_chats_on_challenge_id"
     t.index ["user_id"], name: "index_chats_on_user_id"
   end
