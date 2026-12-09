@@ -1,0 +1,43 @@
+[1mdiff --git a/Gemfile b/Gemfile[m
+[1mindex 7dde5f8..2edb7a4 100644[m
+[1m--- a/Gemfile[m
+[1m+++ b/Gemfile[m
+[36m@@ -20,7 +20,7 @@[m [mgem "jbuilder"[m
+ # gem "bcrypt", "~> 3.1.7"[m
+ [m
+ # Windows does not include zoneinfo files, so bundle the tzinfo-data gem[m
+[31m-gem "tzinfo-data", platforms: %i[windows jruby][m
+[32m+[m[32mgem "tzinfo-data", platforms: %i[ windows jruby ][m
+ [m
+ # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable[m
+ gem "solid_cache"[m
+[36m@@ -45,12 +45,11 @@[m [mgem "autoprefixer-rails"[m
+ gem "font-awesome-sass", "~> 6.1"[m
+ gem "simple_form", github: "heartcombo/simple_form"[m
+ gem "sassc-rails"[m
+[31m-gem "devise"[m
+ [m
+ group :development, :test do[m
+   gem "dotenv-rails"[m
+   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem[m
+[31m-  gem "debug", platforms: %i[mri windows], require: "debug/prelude"[m
+[32m+[m[32m  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"[m
+ [m
+   # Audits gems for known security defects (use config/bundler-audit.yml to ignore issues)[m
+   gem "bundler-audit", require: false[m
+[36m@@ -72,3 +71,5 @@[m [mgroup :test do[m
+   gem "capybara"[m
+   gem "selenium-webdriver"[m
+ end[m
+[32m+[m
+[32m+[m[32mgem "devise", "~> 5.0"[m
+[1mdiff --git a/config/routes.rb b/config/routes.rb[m
+[1mindex 4e5d445..a597020 100644[m
+[1m--- a/config/routes.rb[m
+[1m+++ b/config/routes.rb[m
+[36m@@ -1,4 +1,5 @@[m
+ Rails.application.routes.draw do[m
+[32m+[m[32m  resources :challenges, only: [:index, :show][m
+   devise_for :users[m
+   root to: "pages#home"[m
+   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html[m
