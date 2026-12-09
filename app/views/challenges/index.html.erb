@@ -1,0 +1,16 @@
+<div class="container mt-4">
+<h1>Programming Challenges</h1>
+
+<% @challenges.each do |challenge| %>
+  <div class="card mb-3">
+  <div class="card-body">
+    <h2><%= challenge.title %></h2>
+    <p><%= challenge.instructions %></p>
+        <p>Level: <%= challenge.level %></p>
+        <p>Topic: <%= challenge.topic %></p>
+
+        <%= link_to "View challenge", challenge_path(challenge) %>
+      </div>
+    </div>
+  <% end %>
+</div>

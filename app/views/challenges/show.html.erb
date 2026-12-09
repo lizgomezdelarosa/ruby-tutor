@@ -1,0 +1,13 @@
+<div class="container mt-4">
+  <h1><%= @challenge.title %></h1>
+
+  <p>
+    <span class="badge bg-primary"><%= @challenge.level %></span>
+    <span class="badge bg-secondary"><%= @challenge.topic %></span>
+  </p>
+
+  <h4>Instructions</h4>
+  <p><%= @challenge.instructions %></p>
+
+  <%= link_to "← Back to challenges", challenges_path, class: "btn btn-outline-secondary" %>
+</div>
