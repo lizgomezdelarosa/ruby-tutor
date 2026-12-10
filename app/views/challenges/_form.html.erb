@@ -1,0 +1,7 @@
+<%= simple_form_for challenge do |f| %>
+  <%= f.input :title %>
+  <%= f.input :instructions %>
+  <%= f.input :topic %>
+  <%= f.input :level, collection: ["beginner", "intermediate", "advanced"] %>
+  <%= f.submit class: "btn btn-primary" %>
+<% end %>

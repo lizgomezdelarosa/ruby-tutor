@@ -10,4 +10,7 @@
   <p><%= @challenge.instructions %></p>
 
   <%= link_to "← Back to challenges", challenges_path, class: "btn btn-outline-secondary" %>
+  <% if user_signed_in? && @challenge.user == current_user %>
+    <%= link_to "Editar", edit_challenge_path(@challenge), class: "btn btn-secondary" %>
+  <% end %>
 </div>

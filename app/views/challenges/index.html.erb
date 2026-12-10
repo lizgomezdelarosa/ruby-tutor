@@ -10,6 +10,7 @@
         <p>Topic: <%= challenge.topic %></p>
 
         <%= link_to "View challenge", challenge_path(challenge) %>
+        <%= link_to "Nuevo ejercicio", new_challenge_path, class: "btn btn-primary" %>
       </div>
     </div>
   <% end %>
