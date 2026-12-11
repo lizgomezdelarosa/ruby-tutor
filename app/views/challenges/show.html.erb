@@ -13,4 +13,8 @@
   <% if user_signed_in? && @challenge.user == current_user %>
     <%= link_to "Editar", edit_challenge_path(@challenge), class: "btn btn-secondary" %>
   <% end %>
+
+  <% if user_signed_in? %>
+    <%= button_to "Pedir ayuda a Gema", challenge_chats_path(@challenge), method: :post, class: "btn btn-primary mt-3" %>
+  <% end %>
 </div>
