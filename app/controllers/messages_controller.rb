@@ -1,0 +1,28 @@
+class MessagesController < ApplicationController
+  before_action :authenticate_user!
+
+  SYSTEM_PROMPT = "Eres Ruby Tutor, un tutor de Ruby para principiantes. Ayuda al estudiante a resolver el ejercicio paso a paso, con preguntas y pistas, sin darle la solución completa. Responde en español, de forma corta y en Markdown."
+
+  def create
+    @chat = current_user.chats.find(params[:chat_id])
+    @challenge = @chat.challenge
+    @message = Message.new(message_params)
+    @message.chat = @chat
+    @message.role = "user"
+
+    if @message.save
+      instructions = "#{SYSTEM_PROMPT}\n\nEjercicio: #{@challenge.title}\n#{@challenge.instructions}"
+      response = RubyLLM.chat.with_instructions(instructions).ask(@message.content)
+      Message.create(role: "assistant", content: response.content, chat: @chat)
+      redirect_to chat_path(@chat)
+    else
+      render "chats/show", status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def message_params
+    params.require(:message).permit(:content)
+  end
+end
