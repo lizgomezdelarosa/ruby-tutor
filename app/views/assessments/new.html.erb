@@ -1,0 +1,39 @@
+<section class="assessment-page"> <%# herb:disable herb-config-framework-option %>
+  <header class="assessment-page__header">
+    <h1>Comencemos el Test!👩🏼‍💻</h1>
+    <p>Responde las 5 preguntas. Si no estas seguro de una respuesta, déjala en blanco.</p>
+  </header>
+
+  <%= form_with  model:  @assessment, class: "assessment-form" do |form| %>
+
+    <div class="assessment-question">
+      <%= form.label :question_1, "1. Variables. ¿Qué imprime puts total si antes escribimos total = 3 y luego total = total + 2? Explica por qué.", class: "form-label" %>
+      <%= form.text_area :question_1, rows: 3, class: "form-control" %>
+    </div>
+
+    <div class="assessment-question">
+      <%= form.label :question_2, '2. Condicionales. Escribe un if que muestre "Aprobado" cuando nota sea 60 o más y "Por revisar" en los demás casos.', class: "form-label" %>
+      <%= form.text_area :question_2, rows: 3, class: "form-control" %>
+    </div>
+
+    <div class="assessment-question">
+      <%= form.label :question_3, "3. Arrays. Dado numeros = [2, 4, 6], ¿cómo crearías un nuevo array con cada número multiplicado por dos?", class: "form-label" %>
+      <%= form.text_area :question_3, rows: 3, class: "form-control" %>
+    </div>
+
+    <div class="assessment-question">
+      <%= form.label :question_4, "4. Métodos. Escribe un método par? que reciba un número y devuelva true si es par y false si es impar.", class: "form-label" %>
+      <%= form.text_area :question_4, rows: 3, class: "form-control" %>
+    </div>
+
+    <div class="assessment-question">
+      <%= form.label :question_5, '5. Depuración. ¿Por qué falla puts "Hola, " + nombre si nombre vale nil? ¿Cómo harías que muestre "Hola, visitante" en ese caso?', class: "form-label" %>
+      <%= form.text_area :question_5, rows: 3, class: "form-control" %>
+    </div>
+
+    <div class="assessment-form__actions">
+      <%= form.submit "Enviar Test", class: "btn btn-primary" %>
+    </div>
+
+  <% end %>
+</section>

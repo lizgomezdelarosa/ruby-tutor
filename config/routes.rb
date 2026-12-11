@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   devise_for :users
   root to: "pages#home"
+
   resources :challenges, only: [:index, :show, :new, :create, :edit, :update]
+  resources :assessments, only: [:new, :create]
 
   resources :challenges, only: [] do
     resources :chats, only: [:create]
