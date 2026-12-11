@@ -1,0 +1,24 @@
+.assessment-page {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 48px 24px;
+}
+
+.assessment-page__header {
+  margin-bottom: 48px;
+  text-align: center;
+
+  h1 {
+    font-size: 50px;
+    font-weight: 700;
+
+  }
+}
+
+.assessment-question {
+  margin-bottom: 24px;
+}
+
+.assessment-form__actions {
+  text-align: center;
+}
