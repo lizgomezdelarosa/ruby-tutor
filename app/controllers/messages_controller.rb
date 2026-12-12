@@ -12,7 +12,9 @@ class MessagesController < ApplicationController
 
     if @message.save
       instructions = "#{SYSTEM_PROMPT}\n\nEjercicio: #{@challenge.title}\n#{@challenge.instructions}"
-      response = RubyLLM.chat.with_instructions(instructions).ask(@message.content)
+      @ruby_llm_chat = RubyLLM.chat
+      build_conversation_history
+      response = @ruby_llm_chat.with_instructions(instructions).ask(@message.content)
       Message.create(role: "assistant", content: response.content, chat: @chat)
       redirect_to chat_path(@chat)
     else
@@ -21,6 +23,13 @@ class MessagesController < ApplicationController
   end
 
   private
+
+  def build_conversation_history
+    @chat.messages.each do |message|
+      next if message.id == @message.id
+      @ruby_llm_chat.add_message(role: message.role, content: message.content)
+    end
+  end
 
   def message_params
     params.require(:message).permit(:content)
