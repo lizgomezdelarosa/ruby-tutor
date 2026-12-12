@@ -12,5 +12,6 @@
 
     <p>Preguntas respondidas <%= @answered_count %> de 5</p>
     <p><strong><%= @assessment.diagnostic_level %></strong></p>
+    <%= link_to "¡Empecemos!", challenges_path, class: "btn btn-primary" %>
   </header>
 </section>

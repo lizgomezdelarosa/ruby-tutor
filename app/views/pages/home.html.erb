@@ -4,7 +4,7 @@
     <p>Aprende Ruby paso a paso con tu asistente de IA</p>
 
     <% if user_signed_in? %>
-      <%= link_to "Hacer mi test inicial", challenges_path, class: "btn btn-light btn-lg" %>
+      <%= link_to "Hacer mi test inicial", new_assessment_path, class: "btn btn-light btn-lg" %>
       <%= link_to "Cerrar sesión", destroy_user_session_path,
                   data: { turbo_method: :delete },
                   class: "btn btn-outline-light btn-lg" %>
