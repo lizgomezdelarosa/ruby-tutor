@@ -1,2 +1,16 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<div class="banner">
+  <div class="container text-center">
+    <h1>Ruby Tutor</h1>
+    <p>Aprende Ruby paso a paso con tu asistente de IA</p>
+
+    <% if user_signed_in? %>
+      <%= link_to "Hacer mi test inicial", challenges_path, class: "btn btn-light btn-lg" %>
+      <%= link_to "Cerrar sesión", destroy_user_session_path,
+                  data: { turbo_method: :delete },
+                  class: "btn btn-outline-light btn-lg" %>
+    <% else %>
+      <%= link_to "Empezar", new_user_registration_path, class: "btn btn-light btn-lg" %>
+      <%= link_to "Ya tengo cuenta", new_user_session_path, class: "btn btn-outline-light btn-lg" %>
+    <% end %>
+  </div>
+</div>

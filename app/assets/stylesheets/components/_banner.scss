@@ -1,0 +1,22 @@
+.banner {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #CC342D, #7a1f1b);
+  color: white;
+
+  h1 {
+    font-size: 56px;
+    font-weight: 700;
+  }
+
+  p {
+    font-size: 20px;
+    margin-bottom: 32px;
+    opacity: 0.9;
+  }
+
+  .btn {
+    margin: 4px;
+  }
+}

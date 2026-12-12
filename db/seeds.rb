@@ -1,39 +1,39 @@
-puts "Cleaning database..."
+puts "Limpiando la base de datos..."
 Message.destroy_all
 Chat.destroy_all
 Challenge.destroy_all
 User.destroy_all
 
-puts "Creating user..."
+puts "Creando usuario..."
 user = User.create!(
   name: "Berenice",
   email: "berenice@test.com",
   password: "123456"
 )
 
-puts "Creating challenges..."
+puts "Creando ejercicios..."
 Challenge.create!(
   user: user,
-  title: "HTML Basics",
-  instructions: "Learn the fundamentals of HTML",
-  level: "Beginner",
+  title: "Fundamentos de HTML",
+  instructions: "Aprende los fundamentos de HTML",
+  level: "Principiante",
   topic: "HTML"
 )
 
 Challenge.create!(
   user: user,
-  title: "CSS Basics",
-  instructions: "Learn how to style a webpage",
-  level: "Beginner",
+  title: "Fundamentos de CSS",
+  instructions: "Aprende a dar estilo a una página web",
+  level: "Principiante",
   topic: "CSS"
 )
 
 Challenge.create!(
   user: user,
-  title: "JavaScript Basics",
-  instructions: "Learn JavaScript fundamentals",
-  level: "Beginner",
+  title: "Fundamentos de JavaScript",
+  instructions: "Aprende los fundamentos de JavaScript",
+  level: "Principiante",
   topic: "JavaScript"
 )
 
-puts "Done! #{User.count} user, #{Challenge.count} challenges"
+puts "¡Listo! #{User.count} usuario, #{Challenge.count} ejercicios creados."
