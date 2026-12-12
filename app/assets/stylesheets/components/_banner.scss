@@ -20,3 +20,14 @@
     margin: 4px;
   }
 }
+
+.banner {
+  background: linear-gradient(120deg, #CC342D, #7a1f1b, #E0115F, #CC342D);
+  background-size: 300% 300%;
+  animation: banner-shift 12s ease infinite;
+}
+
+@keyframes banner-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
