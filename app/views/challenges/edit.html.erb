@@ -1,4 +1,5 @@
 <div class="container">
   <h1>Editar ejercicio</h1>
   <%= render "form", challenge: @challenge %>
+  <%= link_to "← Volver al ejercicio", challenge_path(@challenge), class: "btn btn-outline-secondary mt-3" %>
 </div>
