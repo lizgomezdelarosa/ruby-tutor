@@ -35,6 +35,7 @@ class AssessmentGrader
   private
 
   def score_from(content, questions)
+    content = content.gsub("```json", "").gsub("```", "").strip
     payload = JSON.parse(content)
     results = payload["results"] if payload.is_a?(Hash)
     unless results.is_a?(Array) && results.all? { |result| result.is_a?(Hash) }
