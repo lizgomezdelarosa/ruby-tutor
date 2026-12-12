@@ -22,10 +22,9 @@
   </head>
 
   <body>
-    <% unless devise_controller? %>
-      <%= render "shared/mascot" %>
-    <% end %>
-
     <%= yield %>
+    <% unless controller_name == "registrations" %>
+  <%= render "shared/mascot" %>
+<% end %>
   </body>
 </html>

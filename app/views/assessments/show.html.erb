@@ -12,6 +12,10 @@
 
     <p>Preguntas respondidas <%= @answered_count %> de 5</p>
     <p><strong><%= @assessment.diagnostic_level %></strong></p>
-    <%= link_to "¡Empecemos!", challenges_path, class: "btn btn-primary" %>
+    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+  <%= link_to "← Volver al test", new_assessment_path, class: "btn btn-outline-secondary" %>
+  <%= link_to "Empezamos", challenges_path, class: "btn btn-primary" %>
+</div>
+
   </header>
 </section>

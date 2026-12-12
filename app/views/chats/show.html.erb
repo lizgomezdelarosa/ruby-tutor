@@ -2,14 +2,16 @@
   <%= link_to "← #{@chat.challenge.title}", challenge_path(@chat.challenge) %>
   <h1><%= @chat.title %></h1>
 
-  <% @chat.messages.each do |message| %>
-    <div class="card mb-2 <%= message.role == 'user' ? 'bg-light' : '' %>">
-      <div class="card-body">
-        <strong><%= message.role == "user" ? "Tú" : "Ruby Tutor 🤖" %></strong>
-        <%= simple_format(message.content) %>
+  <div class="chat-messages" data-controller="chat-scroll">
+    <% @chat.messages.each do |message| %>
+      <div class="card mb-2 <%= message.role == 'user' ? 'bg-light' : '' %>">
+        <div class="card-body">
+          <strong><%= message.role == "user" ? "Tú" : "Ruby Tutor 🤖" %></strong>
+          <%= simple_format(message.content) %>
+        </div>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 
   <%= simple_form_for [@chat, @message] do |f| %>
     <%= f.input :content, label: "Tu pregunta", required: true, placeholder: "¿Por dónde empiezo con este ejercicio?" %>
