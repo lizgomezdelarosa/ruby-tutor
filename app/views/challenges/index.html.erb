@@ -1,16 +1,18 @@
 <div class="container mt-4">
-<h1>Programming Challenges</h1>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Ejercicios de programación</h1>
+    <%= link_to "Nuevo ejercicio", new_challenge_path, class: "btn btn-primary" %>
+  </div>
 
-<% @challenges.each do |challenge| %>
-  <div class="card mb-3">
-  <div class="card-body">
-    <h2><%= challenge.title %></h2>
-    <p><%= challenge.instructions %></p>
-        <p>Level: <%= challenge.level %></p>
-        <p>Topic: <%= challenge.topic %></p>
+  <% @challenges.each do |challenge| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2><%= challenge.title %></h2>
+        <p><%= challenge.instructions %></p>
+        <p>Nivel: <%= challenge.level %></p>
+        <p>Tema: <%= challenge.topic %></p>
 
-        <%= link_to "View challenge", challenge_path(challenge) %>
-        <%= link_to "Nuevo ejercicio", new_challenge_path, class: "btn btn-primary" %>
+        <%= link_to "Ver ejercicio", challenge_path(challenge) %>
       </div>
     </div>
   <% end %>
