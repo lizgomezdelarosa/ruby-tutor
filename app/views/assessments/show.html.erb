@@ -1,0 +1,15 @@
+<section class="assessment-page"> <%# herb:disable herb-config-framework-option %>
+  <header class="assessment-page__header">
+    <h1>Resultado de tu Test</h1>
+
+    <% if @answered_count.zero? %>
+      Sin respuestas para calificar.
+    <% elsif @assessment.score.nil? %>
+      Tus respuestas se guardaron. La calificación queda pendiente.
+    <% else %>
+      <strong><%= @assessment.score %>/10</strong>
+    <% end %>
+
+    <p>Preguntas respondidas <%= @answered_count %> de 5</p>
+  </header>
+</section>
