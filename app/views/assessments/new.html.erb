@@ -31,7 +31,8 @@
       <%= form.text_area :question_5, rows: 3, class: "form-control" %>
     </div>
 
-    <div class="assessment-form__actions">
+        <div class="assessment-form__actions d-flex justify-content-center align-items-center gap-3">
+      <%= link_to "← Volver al registro", new_user_registration_path, class: "btn btn-outline-secondary" %>
       <%= form.submit "Enviar Test", class: "btn btn-primary" %>
     </div>
 
