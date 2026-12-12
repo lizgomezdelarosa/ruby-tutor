@@ -1,39 +1,43 @@
-puts "Limpiando la base de datos..."
-Message.destroy_all
-Chat.destroy_all
-Challenge.destroy_all
-User.destroy_all
+user = User.first
 
-puts "Creando usuario..."
-user = User.create!(
-  name: "Berenice",
-  email: "berenice@test.com",
-  password: "123456"
-)
+if user.nil?
+  puts "No hay usuarios todavía. Regístrate primero en la app y vuelve a correr rails db:seed."
+else
+  puts "Quitando ejercicios viejos..."
+  Challenge.where(topic: ["HTML", "CSS", "JavaScript"]).destroy_all
 
-puts "Creando ejercicios..."
-Challenge.create!(
-  user: user,
-  title: "Fundamentos de HTML",
-  instructions: "Aprende los fundamentos de HTML",
-  level: "Principiante",
-  topic: "HTML"
-)
+  puts "Creando ejercicios de Ruby..."
+  Challenge.find_or_create_by!(
+    user: user,
+    title: "Variables",
+    instructions: "Crea una variable nombre con tu nombre y otra edad con tu edad. Luego imprime: Hola, me llamo ... y tengo ... años.",
+    level: "Principiante",
+    topic: "Variables"
+  )
 
-Challenge.create!(
-  user: user,
-  title: "Fundamentos de CSS",
-  instructions: "Aprende a dar estilo a una página web",
-  level: "Principiante",
-  topic: "CSS"
-)
+  Challenge.find_or_create_by!(
+    user: user,
+    title: "Condicionales",
+    instructions: "Escribe un programa que reciba una nota y muestre Aprobado si es 60 o más, y Por revisar si es menor.",
+    level: "Principiante",
+    topic: "Condicionales"
+  )
 
-Challenge.create!(
-  user: user,
-  title: "Fundamentos de JavaScript",
-  instructions: "Aprende los fundamentos de JavaScript",
-  level: "Principiante",
-  topic: "JavaScript"
-)
+  Challenge.find_or_create_by!(
+    user: user,
+    title: "Arrays",
+    instructions: "Dado el array frutas = ['manzana', 'pera', 'uva'], imprime cada fruta en mayúsculas usando each.",
+    level: "Principiante",
+    topic: "Arrays"
+  )
 
-puts "¡Listo! #{User.count} usuario, #{Challenge.count} ejercicios creados."
+  Challenge.find_or_create_by!(
+    user: user,
+    title: "Métodos",
+    instructions: "Crea un método par? que reciba un número y devuelva true si es par y false si es impar.",
+    level: "En Práctica",
+    topic: "Métodos"
+  )
+
+  puts "¡Listo! #{Challenge.count} ejercicios."
+end
