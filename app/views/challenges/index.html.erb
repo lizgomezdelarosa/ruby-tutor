@@ -8,11 +8,13 @@
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h1>Ejercicios de programación</h1>
-    <% if user_signed_in? && current_user.email == "berenice@test.com" %>
-  <%= link_to "Nuevo ejercicio", new_challenge_path, class: "btn btn-primary" %>
-  <%= link_to "← Inicio", root_path, class: "btn btn-outline-secondary" %>
-<% end %>
-</div>
+    <% if user_signed_in? %>
+      <div>
+        <%= link_to "Nuevo ejercicio", new_challenge_path, class: "btn btn-primary" %>
+        <%= link_to "← Inicio", root_path, class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </div>
 
   <% @challenges.each do |challenge| %>
     <div class="card mb-3">
