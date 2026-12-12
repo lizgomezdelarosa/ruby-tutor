@@ -1,3 +1,22 @@
+$mascot-ruby: #E0115F;
+
+.btn-tutor-help {
+  --bs-btn-bg: #{$mascot-ruby};
+  --bs-btn-border-color: #{$mascot-ruby};
+  --bs-btn-hover-bg: #c10e52;
+  --bs-btn-hover-border-color: #c10e52;
+  --bs-btn-active-bg: #a80b46;
+  --bs-btn-active-border-color: #a80b46;
+  --bs-btn-focus-shadow-rgb: 224, 17, 95;
+  --bs-btn-border-radius: 14px;
+  width: 110px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  box-shadow: 0 4px 10px rgba(68, 24, 43, 0.12);
+}
+
 .mascot {
   position: fixed;
   top: 120px;
@@ -32,7 +51,7 @@
   border-radius: 12px;
   padding: 4px 12px;
   font-size: 13px;
-  background: #E0115F;
+  background: $mascot-ruby;
   color: white;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
