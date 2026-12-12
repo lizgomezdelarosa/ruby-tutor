@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   root to: "pages#home"
 
   resources :challenges, only: [:index, :show, :new, :create, :edit, :update]
-  resources :assessments, only: [:new, :create]
+  resources :assessments, only: [:new, :create, :show]
 
   resources :challenges, only: [] do
     resources :chats, only: [:create]

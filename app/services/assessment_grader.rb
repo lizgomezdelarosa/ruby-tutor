@@ -1,4 +1,7 @@
 class AssessmentGrader
+  class InvalidResult < StandardError
+  end
+
   SYSTEM_PROMPT = <<~PROMPT
     Eres un profesor de Ruby que evalúa a principiantes.
 
@@ -25,6 +28,31 @@ class AssessmentGrader
     response = RubyLLM.chat
                       .with_instructions(SYSTEM_PROMPT)
                       .ask(answers.to_json)
-    JSON.parse(response.content)
+    questions = answers.map { |answer| answer.fetch(:question).to_s }
+    score_from(response.content, questions)
+  end
+
+  private
+
+  def score_from(content, questions)
+    payload = JSON.parse(content)
+    results = payload["results"] if payload.is_a?(Hash)
+    unless results.is_a?(Array) && results.all? { |result| result.is_a?(Hash) }
+      raise InvalidResult, "Se esperaba una lista de resultados."
+    end
+
+    returned_questions = results.map { |result| result["question"] }
+    unless returned_questions.tally == questions.tally
+      raise InvalidResult, "Cada pregunta respondida debe aparecer una vez."
+    end
+
+    points = results.map { |result| result["points"] }
+    unless points.all? { |point| point.is_a?(Integer) && point.between?(0, 2) }
+      raise InvalidResult, "Cada puntaje debe ser 0, 1 o 2."
+    end
+
+    points.sum
+  rescue JSON::ParserError, TypeError
+    raise InvalidResult, "La respuesta de la IA no es JSON válido."
   end
 end
