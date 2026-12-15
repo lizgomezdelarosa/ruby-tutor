@@ -52,7 +52,7 @@ class AssessmentGrader
       raise InvalidResult, "Cada puntaje debe ser 0, 1 o 2."
     end
 
-    points.sum
+    results.to_h { |result| [result.fetch("question"), result.fetch("points")] }
   rescue JSON::ParserError, TypeError
     raise InvalidResult, "La respuesta de la IA no es JSON válido."
   end

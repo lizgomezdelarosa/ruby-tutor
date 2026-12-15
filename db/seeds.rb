@@ -39,5 +39,13 @@ else
     topic: "Métodos"
   )
 
+  Challenge.find_or_create_by!(
+    user: user,
+    title: "Un saludo sin errores",
+    instructions: "Prueba nombre = nil y luego nombre = \"Ana\". Haz que el saludo muestre Hola, visitante o Hola, Ana según el valor.",
+    level: "En Práctica",
+    topic: "Depuración"
+  )
+
   puts "¡Listo! #{Challenge.count} ejercicios."
 end

@@ -1,21 +1,47 @@
-<section class="assessment-page"> <%# herb:disable herb-config-framework-option %>
-  <header class="assessment-page__header">
-    <h1>Resultado de tu Test</h1>
-
+<section class="assessment-page">
+  <header class="assessment-page__header mb-4">
+    <h1>Tu resultado</h1>
     <% if @answered_count.zero? %>
-      Sin respuestas para calificar.
+      <p>Cuando quieras, puedes empezar con un ejercicio o volver a hacer el test.</p>
     <% elsif @assessment.score.nil? %>
-      Tus respuestas se guardaron. La calificación queda pendiente.
+      <p>Tus respuestas se guardaron. La calificación queda pendiente.</p>
     <% else %>
-      <strong><%= @assessment.score %>/10</strong>
+      <p class="fs-4"><strong><%= @assessment.score %>/10</strong> · <%= @assessment.diagnostic_level %></p>
+      <% if @answered_count < 4 %>
+        <p>Necesitamos al menos cuatro respuestas para determinar tu nivel.</p>
+      <% end %>
     <% end %>
-
-    <p>Preguntas respondidas <%= @answered_count %> de 5</p>
-    <p><strong><%= @assessment.diagnostic_level %></strong></p>
-    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
-  <%= link_to "← Volver al test", new_assessment_path, class: "btn btn-outline-secondary" %>
-  <%= link_to "Empezamos", challenges_path, class: "btn btn-primary" %>
-</div>
-
+    <p>Respondiste <%= @answered_count %> de 5 preguntas.</p>
   </header>
+
+  <% if @topic_scores.present? %>
+    <h2 class="h4">Tu avance por tema</h2>
+    <ul class="list-group mb-4">
+      <% @topic_scores.each do |topic, points| %>
+        <li class="list-group-item d-flex justify-content-between gap-2">
+          <strong><%= topic %></strong>
+          <span class="text-end">
+            <%= { 2 => "Logrado", 1 => "En práctica", 0 => "Por reforzar", nil => "Sin responder" }.fetch(points) %>
+            <% unless points.nil? %> · <%= points %>/2<% end %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+    <% if @recommended_challenge %>
+      <section class="border rounded p-4 mb-4">
+        <h2 class="h4">Rubí te recomienda practicar <%= @recommended_challenge.topic %></h2>
+        <p><%= @recommended_challenge.instructions %></p>
+        <%= link_to "Empezar ejercicio", challenge_path(@recommended_challenge), class: "btn btn-primary" %>
+      </section>
+    <% elsif @assessment.score == 10 %>
+      <p>¡Lograste los cinco objetivos! Elige tu próximo reto.</p>
+    <% else %>
+      <p>Aún no hay ejercicios para los temas pendientes. Puedes practicar otro tema.</p>
+    <% end %>
+  <% end %>
+
+  <div class="d-flex flex-wrap justify-content-center gap-3">
+    <%= link_to "Repetir el test", new_assessment_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Ver todos los ejercicios", challenges_path, class: "btn btn-outline-primary" %>
+  </div>
 </section>
