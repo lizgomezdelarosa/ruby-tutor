@@ -12,7 +12,7 @@ class MessagesController < ApplicationController
 
     if @message.save
       instructions = "#{SYSTEM_PROMPT}\n\nEjercicio: #{@challenge.title}\n#{@challenge.instructions}"
-      @ruby_llm_chat = RubyLLM.chat
+      @ruby_llm_chat = RubyLLM.chat(protocol: :chat_completions)
       build_conversation_history
       response = @ruby_llm_chat.with_instructions(instructions).ask(@message.content)
       Message.create(role: "assistant", content: response.content, chat: @chat)

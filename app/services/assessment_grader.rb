@@ -25,7 +25,7 @@ class AssessmentGrader
     answers = @assessment.answers_to_grade
     return if answers.empty?
 
-    response = RubyLLM.chat
+    response = RubyLLM.chat(protocol: :chat_completions)
                       .with_instructions(SYSTEM_PROMPT)
                       .ask(answers.to_json)
     questions = answers.map { |answer| answer.fetch(:question).to_s }

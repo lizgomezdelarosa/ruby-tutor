@@ -30,7 +30,7 @@ class ChallengesController < ApplicationController
       instructions: @challenge.instructions,
       answer: @answer
     }
-    @feedback = RubyLLM.chat.with_instructions(REVIEW_INSTRUCTIONS).ask(context.to_json).content
+    @feedback = RubyLLM.chat(protocol: :chat_completions).with_instructions(REVIEW_INSTRUCTIONS).ask(context.to_json).content
     render :show
   rescue RubyLLM::ConfigurationError, RubyLLM::Error, Faraday::Error
     @review_error = "Rubí no pudo revisar tu respuesta. Inténtalo de nuevo."
