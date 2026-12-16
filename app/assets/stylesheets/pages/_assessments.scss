@@ -22,3 +22,219 @@
 .assessment-form__actions {
   text-align: center;
 }
+
+.results-header {
+  text-align: center;
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #525b69;
+    font-size: 17px;
+  }
+}
+
+.results-card,
+.mission-card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  overflow-wrap: anywhere;
+
+  h3 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+}
+
+.results-score {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #d93025;
+  margin-bottom: 12px;
+
+  span {
+    font-size: 28px;
+    color: #6b7280;
+  }
+}
+
+.results-progress {
+  background: #f0f0f0;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0 10px;
+
+  .progress-bar-fill {
+    background: #d93025;
+    height: 100%;
+    border-radius: inherit;
+    transform-origin: left;
+  }
+}
+
+.topic-row,
+.topic-name,
+.topic-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topic-row {
+  justify-content: space-between;
+  padding: 16px 0;
+
+  & + & {
+    border-top: 1px solid #eee;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.topic-name span {
+  font-size: 22px;
+}
+
+.topic-points {
+  min-width: 32px;
+  text-align: center;
+}
+
+.topic-status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+
+  &.status-success {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  &.status-practice {
+    background: #fef9c3;
+    color: #854d0e;
+  }
+
+  &.status-improve {
+    background: #ffedd5;
+    color: #9a3412;
+  }
+
+  &.status-pending {
+    background: #f1f5f9;
+    color: #475569;
+  }
+}
+
+.mission-card {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+
+  h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  h4 {
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+}
+
+.rubi-message {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 24px;
+
+  strong {
+    color: #c52d24;
+  }
+
+  p {
+    margin-top: 6px;
+  }
+}
+
+.mission-level {
+  color: #525b69;
+  font-size: 14px;
+}
+
+.mission-button {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.results-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .btn {
+    border-radius: 12px;
+    padding: 10px 20px;
+  }
+}
+
+@keyframes assessment-progress {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .results-progress .progress-bar-fill {
+    animation: assessment-progress 0.8s ease-out;
+  }
+
+  .mission-button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(217, 48, 37, 0.25);
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .results-header h1 {
+    font-size: 28px;
+  }
+
+  .results-card,
+  .mission-card {
+    padding: 20px;
+  }
+
+  .topic-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topic-result {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .results-actions .btn {
+    width: 100%;
+  }
+}

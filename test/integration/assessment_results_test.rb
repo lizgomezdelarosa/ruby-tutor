@@ -16,9 +16,9 @@ class AssessmentResultsTest < ActionDispatch::IntegrationTest
     assessment.update!(question_scores: scores, score: scores.values.sum)
     get assessment_path(assessment)
     assert_response :success
-    assert_select "li", count: 5
-    assert_select "li", /Arrays\s+Por reforzar/
-    assert_select "li", /Métodos\s+Sin responder/
+    assert_select ".topic-row", count: 5
+    assert_select ".topic-row", /Arrays.*Vamos a practicar/m
+    assert_select ".topic-row", /Métodos.*Por descubrir/m
     assert_select "a[href=?]", challenge_path(@arrays)
   end
 
@@ -32,6 +32,6 @@ class AssessmentResultsTest < ActionDispatch::IntegrationTest
   test "previous results have no invented breakdown" do
     get assessment_path(@user.assessments.create!(question_1: "5", score: 2))
     assert_response :success
-    assert_select "ul.list-group", count: 0
+    assert_select ".topic-row", count: 0
   end
 end
