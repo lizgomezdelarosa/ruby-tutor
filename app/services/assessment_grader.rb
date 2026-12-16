@@ -25,7 +25,7 @@ class AssessmentGrader
     answers = @assessment.answers_to_grade
     return if answers.empty?
 
-    response = RubyLLM.chat
+    response = RubyLLM.chat(protocol: :chat_completions)
                       .with_instructions(SYSTEM_PROMPT)
                       .ask(answers.to_json)
     questions = answers.map { |answer| answer.fetch(:question).to_s }
@@ -52,7 +52,7 @@ class AssessmentGrader
       raise InvalidResult, "Cada puntaje debe ser 0, 1 o 2."
     end
 
-    points.sum
+    results.to_h { |result| [result.fetch("question"), result.fetch("points")] }
   rescue JSON::ParserError, TypeError
     raise InvalidResult, "La respuesta de la IA no es JSON válido."
   end

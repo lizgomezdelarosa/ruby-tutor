@@ -12,8 +12,8 @@ class AssessmentsController < ApplicationController
       notice = "Evaluación guardada."
 
       begin
-        score = AssessmentGrader.new(@assessment).call
-        @assessment.update!(score: score) unless score.nil?
+        scores = AssessmentGrader.new(@assessment).call
+        @assessment.update!(score: scores.values.sum, question_scores: scores) if scores
       rescue AssessmentGrader::InvalidResult, RubyLLM::ConfigurationError,
              RubyLLM::Error, Faraday::Error
         notice = "Evaluación guardada. La calificación queda pendiente."
@@ -28,6 +28,8 @@ class AssessmentsController < ApplicationController
   def show
     @assessment = current_user.assessments.find(params[:id])
     @answered_count = @assessment.answers_to_grade.size
+    @topic_scores = @assessment.topic_scores
+    @recommended_challenge = @assessment.recommended_challenge
   end
 
   private
