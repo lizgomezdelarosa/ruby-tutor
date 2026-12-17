@@ -22,6 +22,9 @@
   </head>
 
   <body>
+  <% if user_signed_in? && controller_name != "profiles" %>
+  <%= link_to "Mi perfil", profile_path, class: "btn btn-primary profile-button" %>
+<% end %>
     <%= yield %>
     <% unless controller_name == "registrations" %>
   <%= render "shared/mascot" %>
