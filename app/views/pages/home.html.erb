@@ -4,13 +4,10 @@
     <p>Aprende Ruby paso a paso con tu asistente de IA</p>
 
     <% if user_signed_in? %>
-      <%= link_to "Hacer mi test inicial", new_assessment_path, class: "btn btn-light btn-lg" %>
-      <%= link_to "Cerrar sesión", destroy_user_session_path,
-                  data: { turbo_method: :delete },
-                  class: "btn btn-outline-light btn-lg" %>
+      <%= link_to "Hacer mi test", new_assessment_path, class: "btn btn-gradient btn-lg" %>
+      <%= link_to "Ver ejercicios", challenges_path, class: "btn btn-light btn-lg" %>
     <% else %>
-      <%= link_to "Empezar", new_user_registration_path, class: "btn btn-light btn-lg" %>
-      <%= link_to "Ya tengo cuenta", new_user_session_path, class: "btn btn-outline-light btn-lg" %>
+      <%= link_to "Empezar", new_user_registration_path, class: "btn btn-gradient btn-lg" %>
     <% end %>
   </div>
 </div>
