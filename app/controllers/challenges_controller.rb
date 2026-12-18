@@ -6,6 +6,7 @@ class ChallengesController < ApplicationController
     @challenges = Challenge.visible_to(current_user).order(:id)
     return unless user_signed_in?
 
+    @last_assessment = current_user.assessments.last
     @progresses = current_user.challenge_progresses.index_by(&:challenge_id)
     @completed, @pending = @challenges.partition do |challenge|
       @progresses[challenge.id]&.completed?
