@@ -22,12 +22,11 @@
   </head>
 
   <body>
-  <% if user_signed_in? && controller_name != "profiles" %>
-  <%= link_to "Mi perfil", profile_path, class: "btn btn-primary profile-button" %>
-<% end %>
+    <%= render "shared/navbar" %>
+    <%= render "shared/flashes" %>
     <%= yield %>
     <% unless controller_name == "registrations" %>
-  <%= render "shared/mascot" %>
-<% end %>
+      <%= render "shared/mascot" %>
+    <% end %>
   </body>
 </html>
