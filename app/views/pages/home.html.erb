@@ -4,7 +4,11 @@
     <p>Aprende Ruby paso a paso con tu asistente de IA</p>
 
     <% if user_signed_in? %>
-      <%= link_to "Hacer mi test", new_assessment_path, class: "btn btn-gradient btn-lg" %>
+      <% if @last_assessment %>
+        <%= link_to "Ver mis resultados", assessment_path(@last_assessment), class: "btn btn-gradient btn-lg" %>
+      <% else %>
+        <%= link_to "Hacer mi test", new_assessment_path, class: "btn btn-gradient btn-lg" %>
+      <% end %>
       <%= link_to "Ver ejercicios", challenges_path, class: "btn btn-light btn-lg" %>
     <% else %>
       <%= link_to "Empezar", new_user_registration_path, class: "btn btn-gradient btn-lg" %>
