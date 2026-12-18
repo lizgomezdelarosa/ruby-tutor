@@ -2,7 +2,6 @@
   <header class="results-header">
     <h1><%= assessment_title(@assessment.score, @answered_count) %></h1>
     <p><%= assessment_message(@assessment.score, @answered_count) %></p>
-    <div data-controller="confetti"></div>
   </header>
 
   <div class="results-card text-center">
@@ -58,7 +57,7 @@
         <h2>🚀 ¡Tu próxima misión!</h2>
 
         <div class="rubi-message">
-          <strong>💎 Rubí dice:</strong>
+          <strong>💎 Ruby Tutor dice:</strong>
           <p class="mb-0"><%= rubi_message(@recommended_challenge.topic) %></p>
         </div>
 

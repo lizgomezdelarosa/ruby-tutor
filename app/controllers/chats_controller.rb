@@ -17,6 +17,7 @@ class ChatsController < ApplicationController
     @chat = current_user.chats.find(params[:id])
     @message = Message.new
   end
+
   def update
     @chat = current_user.chats.find(params[:id])
     @chat.update(completed: true)

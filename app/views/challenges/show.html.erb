@@ -26,7 +26,7 @@
       <% end %>
 
       <div class="challenge-answer__actions">
-        <%= submit_tag "Revisar con Rubí", class: "btn btn-flat", form: "challenge-review-form" %>
+        <%= submit_tag "Revisar con Ruby Tutor", class: "btn btn-flat", form: "challenge-review-form" %>
         <%= button_to "Pedir ayuda a Ruby Tutor", challenge_chats_path(@challenge), method: :post,
                       class: "btn btn-flat", form: { class: "ms-auto" } %>
       </div>
@@ -35,7 +35,7 @@
         <p class="alert alert-warning mt-3" role="alert"><%= @review_error %></p>
       <% elsif @feedback.present? %>
         <div class="border rounded p-3 mt-3">
-          <h3 class="h5">Revisión de Rubí</h3>
+          <h3 class="h5">Revisión de Ruby Tutor</h3>
           <%= simple_format(h(@feedback)) %>
         </div>
       <% end %>
