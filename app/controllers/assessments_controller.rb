@@ -37,11 +37,11 @@ class AssessmentsController < ApplicationController
 
   def assessments_params
     params.require(:assessment).permit(
-      :question_1, # rubocop:disable Naming/VariableNumber
-      :question_2, # rubocop:disable Naming/VariableNumber
-      :question_3, # rubocop:disable Naming/VariableNumber
-      :question_4, # rubocop:disable Naming/VariableNumber
-      :question_5 # rubocop:disable Naming/VariableNumber
+      :question_1,
+      :question_2,
+      :question_3,
+      :question_4,
+      :question_5
     )
   end
 end

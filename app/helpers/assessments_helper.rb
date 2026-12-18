@@ -51,7 +51,7 @@ module AssessmentsHelper
     end
   end
 
-  def rubi_message(topic)
+  def tutor_message(topic)
     {
       "Variables" => "¡Todo empieza guardando un poquito de información!",
       "Condicionales" => "¡Es hora de enseñarle a Ruby a tomar decisiones!",

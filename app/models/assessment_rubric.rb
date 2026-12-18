@@ -1,6 +1,6 @@
 module AssessmentRubric
   CRITERIA = {
-    question_1: { # rubocop:disable Naming/VariableNumber
+    question_1: {
       topic: "Variables",
       prompt: "1. Variables. ¿Qué imprime puts total si antes escribimos total = 3 y luego total = total + 2? Explica por qué.",
       criteria: [
@@ -8,7 +8,7 @@ module AssessmentRubric
         "Explica que total empieza en 3 y aumenta en 2."
       ]
     },
-    question_2: { # rubocop:disable Naming/VariableNumber
+    question_2: {
       topic: "Condicionales",
       prompt: '2. Condicionales. Escribe un if que muestre "Aprobado" cuando nota sea 60 o más y "Por revisar" en los demás casos.',
       criteria: [
@@ -16,7 +16,7 @@ module AssessmentRubric
         'Muestra "Aprobado" cuando se cumple la condición y "Por revisar" en el otro caso.'
       ]
     },
-    question_3: { # rubocop:disable Naming/VariableNumber
+    question_3: {
       topic: "Arrays",
       prompt: "3. Arrays. Dado numeros = [2, 4, 6], ¿cómo crearías un nuevo array con cada número multiplicado por dos?",
       criteria: [
