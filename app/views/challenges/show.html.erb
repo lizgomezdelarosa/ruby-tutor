@@ -10,36 +10,29 @@
   <p><%= @challenge.instructions %></p>
 
   <%= link_to "← Volver a ejercicios", challenges_path, class: "btn btn-ghost" %>
-  <% if user_signed_in? && @challenge.user == current_user %>
+  <% if user_signed_in? && @challenge.user == current_user && @challenge.source_progress_id.nil? %>
     <%= link_to "Editar", edit_challenge_path(@challenge), class: "btn btn-ghost" %>
   <% end %>
 
   <% if user_signed_in? %>
-    <section class="challenge-answer mt-4">
-      <h2 class="h4">Tu respuesta</h2>
-      <%= form_with url: review_challenge_path(@challenge), id: "challenge-review-form", data: { turbo: false } do %>
-        <div class="mb-3">
-          <%= label_tag :answer, "Escribe tu código Ruby", class: "form-label" %>
-          <%= text_area_tag :answer, @answer, rows: 8, required: true,
-                            spellcheck: false, class: "form-control font-monospace challenge-answer__input" %>
-        </div>
+    <% if @repeat_success || (@progress&.completed? && !@practice) %>
+      <section class="challenge-answer mt-4">
+        <span class="badge bg-success">Completado</span>
+        <h2 class="h4 mt-2">🎉 ¡Lo lograste!</h2>
+        <%= simple_format(h(@feedback || @progress.feedback)) %>
+        <h3 class="h5">Tu solución</h3>
+        <pre><code><%= @answer || @progress.answer %></code></pre>
+        <% if @repeat_success %>
+          <%= link_to "Ver mi primera solución", challenge_path(@challenge) %>
+        <% end %>
+        <%= render "completion_actions", progress: @progress %>
+      </section>
+    <% else %>
+      <% if @progress&.completed? %>
+        <p class="mt-3">Estás practicando de nuevo. Tu primera solución sigue guardada.</p>
       <% end %>
-
-      <div class="challenge-answer__actions">
-        <%= submit_tag "Revisar con Ruby Tutor", class: "btn btn-flat", form: "challenge-review-form" %>
-        <%= button_to "Pedir ayuda a Ruby Tutor", challenge_chats_path(@challenge), method: :post,
-                      class: "btn btn-flat", form: { class: "ms-auto" } %>
-      </div>
-
-      <% if @review_error %>
-        <p class="alert alert-warning mt-3" role="alert"><%= @review_error %></p>
-      <% elsif @feedback.present? %>
-        <div class="border rounded p-3 mt-3">
-          <h3 class="h5">Revisión de Ruby Tutor</h3>
-          <%= simple_format(h(@feedback)) %>
-        </div>
-      <% end %>
-    </section>
+      <%= render "answer_form" %>
+    <% end %>
 
     <% if @chats.present? %>
       <section class="mt-4">
@@ -48,7 +41,7 @@
           <% @chats.each do |chat| %>
             <li class="list-group-item d-flex justify-content-between align-items-center">
               <%= link_to "Chat del #{chat.created_at.strftime('%d/%m a las %H:%M')}", chat_path(chat) %>
-              <span><%= chat.completed ? "✅ Completado" : "En progreso" %></span>
+              <span><%= chat.closed_for?(@progress) ? "✅ Completado" : "En progreso" %></span>
             </li>
           <% end %>
         </ul>

@@ -1,43 +1,59 @@
 class ChallengesController < ApplicationController
-  before_action :authenticate_user!, only: [:new, :create, :edit, :update, :review]
-
-  REVIEW_INSTRUCTIONS = <<~PROMPT
-    Eres Ruby Tutor, un tutor de Ruby para principiantes. Revisa la respuesta del estudiante.
-    Explica en español qué funciona, qué debería corregir y dale una pista para mejorar.
-    No le des la solución completa. Responde en texto simple, sin Markdown.
-  PROMPT
+  before_action :authenticate_user!, except: [:index, :show]
+  before_action :load_challenge, only: [:show, :review, :generate_next]
 
   def index
-    @challenges = Challenge.all
-    @last_assessment = current_user.assessments.last if user_signed_in?
+    @challenges = Challenge.visible_to(current_user).order(:id)
+    return unless user_signed_in?
+
+    @last_assessment = current_user.assessments.last
+    @progresses = current_user.challenge_progresses.index_by(&:challenge_id)
+    @completed, @pending = @challenges.partition do |challenge|
+      @progresses[challenge.id]&.completed?
+    end
   end
 
   def show
-    @challenge = Challenge.find(params[:id])
-    if user_signed_in?
-      @chats = current_user.chats.where(challenge: @challenge)
-    end
+    return unless @progress && !@progress.completed?
+
+    @answer = @progress.answer
+    @feedback = @progress.feedback
   end
 
   def review
-    @challenge = Challenge.find(params[:id])
-    @chats = current_user.chats.where(challenge: @challenge)
-    @answer = params[:answer]
-
+    @answer = params[:answer].to_s
     if @answer.blank?
       @review_error = "Escribe tu respuesta antes de pedir una revisión."
-      render :show, status: :unprocessable_entity
-    else
-      begin
-        prompt = "Ejercicio: #{@challenge.title}\n#{@challenge.instructions}\n\nRespuesta del estudiante:\n#{@answer}"
-        chat = RubyLLM.chat(protocol: :chat_completions).with_instructions(REVIEW_INSTRUCTIONS)
-        @feedback = chat.ask(prompt).content
-        render :show
-      rescue StandardError
-        @review_error = "Ruby Tutor no pudo revisar tu respuesta. Inténtalo de nuevo."
-        render :show, status: :service_unavailable
-      end
+      return render :show, status: :unprocessable_entity
     end
+
+    result = ChallengeReviewer.new(@challenge, @answer).call
+    @progress ||= current_user.challenge_progresses.find_or_create_by!(challenge: @challenge)
+    @repeat_success = @progress.completed? && result["completed"]
+    @progress.record_review(@answer, result)
+    @feedback = result["feedback"]
+
+    return render :show unless result["completed"]
+
+    if @repeat_success
+      flash.now[:celebrate] = true
+      flash.now[:mascot] = "¡Lo lograste de nuevo! 🎉"
+      render :show
+    else
+      flash[:celebrate] = true
+      flash[:mascot] = "¡Lo lograste! 🎉 Ejercicio completado."
+      redirect_to challenge_path(@challenge), status: :see_other
+    end
+  rescue ChallengeAi::InvalidResult
+    @review_error = "Ruby Tutor no pudo revisar tu respuesta. Inténtalo de nuevo."
+    render :show, status: :service_unavailable
+  end
+
+  def generate_next
+    raise ActiveRecord::RecordNotFound unless @progress&.completed?
+
+    ChallengeGenerator.new(@progress).call
+    redirect_to challenge_path(@challenge), status: :see_other
   end
 
   def new
@@ -55,11 +71,11 @@ class ChallengesController < ApplicationController
   end
 
   def edit
-    @challenge = current_user.challenges.find(params[:id])
+    @challenge = current_user.challenges.where(source_progress_id: nil).find(params[:id])
   end
 
   def update
-    @challenge = current_user.challenges.find(params[:id])
+    @challenge = current_user.challenges.where(source_progress_id: nil).find(params[:id])
     if @challenge.update(challenge_params)
       redirect_to challenge_path(@challenge)
     else
@@ -68,6 +84,15 @@ class ChallengesController < ApplicationController
   end
 
   private
+
+  def load_challenge
+    @challenge = Challenge.visible_to(current_user).find(params[:id])
+    return unless user_signed_in?
+
+    @chats = current_user.chats.where(challenge: @challenge)
+    @progress = current_user.challenge_progresses.find_by(challenge: @challenge)
+    @practice = params[:practice] == "true" || action_name == "review"
+  end
 
   def challenge_params
     params.require(:challenge).permit(:title, :instructions, :level, :topic)
