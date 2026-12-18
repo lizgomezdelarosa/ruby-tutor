@@ -2,6 +2,7 @@
   <header class="results-header">
     <h1><%= assessment_title(@assessment.score, @answered_count) %></h1>
     <p><%= assessment_message(@assessment.score, @answered_count) %></p>
+    <div data-controller="confetti"></div>
   </header>
 
   <div class="results-card text-center">
@@ -22,6 +23,9 @@
         <h4>💎 Nivel: <%= @assessment.diagnostic_level %></h4>
       <% end %>
     <% end %>
+    <% if @assessment.score %>
+  <div data-controller="confetti"></div>
+<% end %>
 
     <div class="results-progress">
       <div class="progress-bar-fill" style="width: <%= @answered_count * 20 %>%;"></div>
