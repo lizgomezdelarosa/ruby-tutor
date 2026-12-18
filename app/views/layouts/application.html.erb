@@ -25,7 +25,7 @@
     <%= render "shared/navbar" %>
     <%= render "shared/flashes" %>
     <%= yield %>
-    <% unless controller_name == "registrations" %>
+    <% unless controller_name == "registrations" || controller_name == "chats" %>
       <%= render "shared/mascot" %>
     <% end %>
   </body>

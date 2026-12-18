@@ -14,6 +14,9 @@ class ChallengesController < ApplicationController
 
   def show
     @challenge = Challenge.find(params[:id])
+    if user_signed_in?
+      @chats = current_user.chats.where(challenge: @challenge)
+    end
   end
 
   def review
