@@ -19,6 +19,7 @@ class AssessmentsController < ApplicationController
         notice = "Evaluación guardada. La calificación queda pendiente."
       end
 
+      flash[:mascot] = "¡Terminaste el test! 🎉 Vamos a practicar Ruby a tu ritmo."
       redirect_to assessment_path(@assessment), notice: notice
     else
       render :new, status: :unprocessable_entity

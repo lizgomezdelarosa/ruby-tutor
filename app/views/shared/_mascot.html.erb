@@ -7,23 +7,28 @@
 ] %>
 
 <div class="mascot" data-controller="mascot" data-mascot-phrases-value="<%= frases.to_json %>">
-  <button type="button" class="mascot-toggle" data-mascot-target="button" data-action="click->mascot#toggle" style="pointer-events: auto; cursor: pointer; background: white; color: #333; border: 2px solid #333; border-radius: 12px; padding: 4px 12px; font-size: 13px; font-weight: 600;">Ocultar</button>
+  <button type="button" class="mascot-toggle d-none" data-mascot-target="button" data-action="click->mascot#toggle">
+    Mostrar a Rubí
+  </button>
 
   <div class="mascot-body" data-mascot-target="body">
-    <svg class="mascot-figure" data-action="click->mascot#change" viewBox="0 0 120 120" width="110" height="110" role="img" aria-label="Ruby Tutor, la mascota">
-      <polygon points="30,25 90,25 110,50 60,105 10,50" fill="#E0115F" />
-      <polygon points="30,25 90,25 78,50 42,50" fill="#F2578C" />
-      <polygon points="10,50 42,50 60,105" fill="#C10E52" />
-      <polygon points="110,50 78,50 60,105" fill="#A80B46" />
-      <circle class="mascot-eye" cx="47" cy="58" r="7" fill="white" />
-      <circle class="mascot-eye" cx="73" cy="58" r="7" fill="white" />
-      <circle class="mascot-eye" cx="48" cy="59" r="3" fill="#333" />
-      <circle class="mascot-eye" cx="74" cy="59" r="3" fill="#333" />
-      <path d="M50 72 Q60 82 70 72" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" />
-    </svg>
-
-    <div class="mascot-bubble" data-mascot-target="bubble">
-      <%= frases.sample %>
+    <div class="mascot-bubble">
+      <span data-mascot-target="message" aria-live="polite"><%= flash[:mascot] || frases.sample %></span>
+      <button type="button" class="mascot-close" data-action="click->mascot#toggle" aria-label="Ocultar a Rubí">×</button>
     </div>
+
+    <button type="button" class="mascot-figure" data-action="click->mascot#change" aria-label="Cambiar frase de Rubí">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <polygon points="30,25 90,25 110,50 60,105 10,50" fill="#E0115F" />
+        <polygon points="30,25 90,25 78,50 42,50" fill="#F2578C" />
+        <polygon points="10,50 42,50 60,105" fill="#C10E52" />
+        <polygon points="110,50 78,50 60,105" fill="#A80B46" />
+        <circle class="mascot-eye" cx="47" cy="58" r="7" fill="white" />
+        <circle class="mascot-eye" cx="73" cy="58" r="7" fill="white" />
+        <circle class="mascot-eye" cx="48" cy="59" r="3" fill="#333" />
+        <circle class="mascot-eye" cx="74" cy="59" r="3" fill="#333" />
+        <path d="M50 72 Q60 82 70 72" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" />
+      </svg>
+    </button>
   </div>
 </div>
