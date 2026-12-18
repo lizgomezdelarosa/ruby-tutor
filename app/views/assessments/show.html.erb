@@ -56,9 +56,9 @@
       <div class="mission-card">
         <h2>🚀 ¡Tu próxima misión!</h2>
 
-        <div class="rubi-message">
+        <div class="tutor-message">
           <strong>💎 Ruby Tutor dice:</strong>
-          <p class="mb-0"><%= rubi_message(@recommended_challenge.topic) %></p>
+          <p class="mb-0"><%= tutor_message(@recommended_challenge.topic) %></p>
         </div>
 
         <h4>
@@ -69,7 +69,7 @@
         <p class="mission-level">🏷️ <%= @recommended_challenge.level %></p>
 
         <%= link_to "🚀 ¡Acepto el reto!", challenge_path(@recommended_challenge),
-                    class: "btn btn-primary mission-button" %>
+                    class: "btn btn-flat mission-button" %>
       </div>
     <% elsif @assessment.score == 10 %>
       <div class="results-card text-center">
@@ -82,7 +82,7 @@
   <% end %>
 
   <div class="results-actions">
-    <%= link_to "🔄 Repetir el test", new_assessment_path, class: "btn btn-outline-secondary" %>
-    <%= link_to "📚 Explorar ejercicios", challenges_path, class: "btn btn-outline-primary" %>
+    <%= link_to "🔄 Repetir el test", new_assessment_path, class: "btn btn-ghost" %>
+    <%= link_to "📚 Explorar ejercicios", challenges_path, class: "btn btn-ghost" %>
   </div>
 </section>

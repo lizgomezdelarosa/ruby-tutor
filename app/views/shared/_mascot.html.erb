@@ -8,16 +8,16 @@
 
 <div class="mascot" data-controller="mascot" data-mascot-phrases-value="<%= frases.to_json %>">
   <button type="button" class="mascot-toggle d-none" data-mascot-target="button" data-action="click->mascot#toggle">
-    Mostrar a Rubí
+    Mostrar a Ruby Tutor
   </button>
 
   <div class="mascot-body" data-mascot-target="body">
     <div class="mascot-bubble">
       <span data-mascot-target="message" aria-live="polite"><%= flash[:mascot] || frases.sample %></span>
-      <button type="button" class="mascot-close" data-action="click->mascot#toggle" aria-label="Ocultar a Rubí">×</button>
+      <button type="button" class="mascot-close" data-action="click->mascot#toggle" aria-label="Ocultar a Ruby Tutor">×</button>
     </div>
 
-    <button type="button" class="mascot-figure" data-action="click->mascot#change" aria-label="Cambiar frase de Rubí">
+    <button type="button" class="mascot-figure" data-action="click->mascot#change" aria-label="Cambiar frase de Ruby Tutor">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <polygon points="30,25 90,25 110,50 60,105 10,50" fill="#E0115F" />
         <polygon points="30,25 90,25 78,50 42,50" fill="#F2578C" />

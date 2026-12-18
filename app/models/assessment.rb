@@ -22,7 +22,6 @@ class Assessment < ApplicationRecord
     topics = topic_scores.reject { |_, points| points == 2 }
     return if topics.empty?
 
-    # Start with assessed gaps, then offer unanswered topics in test order.
     ordered = [0, 1, nil].flat_map { |points| topics.keys.select { |topic| topics[topic] == points } }
     Challenge.in_order_of(:topic, ordered).order(:id).first
   end
