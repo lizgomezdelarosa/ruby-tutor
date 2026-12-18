@@ -17,4 +17,12 @@
     <%= f.input :content, label: "Tu pregunta", required: true, placeholder: "¿Por dónde empiezo con este ejercicio?" %>
     <%= f.button :submit, "Preguntar a Ruby Tutor", class: "btn btn-flat" %>
   <% end %>
+
+  <div class="mt-3">
+    <% if @chat.completed %>
+      <span class="badge bg-success">✅ Completado</span>
+    <% else %>
+      <%= button_to "Marcar como completado", chat_path(@chat), method: :patch, class: "btn btn-ghost" %>
+    <% end %>
+  </div>
 </div>
