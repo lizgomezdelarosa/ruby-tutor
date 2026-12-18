@@ -12,6 +12,6 @@ export default class extends Controller {
 
   toggle() {
     const oculta = this.bodyTarget.classList.toggle("d-none")
-    this.buttonTarget.textContent = oculta ? "Mostrar a Rubí" : "Ocultar"
+    this.buttonTarget.textContent = oculta ? "Mostrar a Ruby Tutor" : "Ocultar"
   }
 }
