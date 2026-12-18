@@ -1,6 +1,6 @@
 <article class="challenge-answer mb-3">
   <% if user_signed_in? %>
-    <% if progress&.completed? %>
+    <% if progress && progress.completed %>
       <span class="badge bg-success">✓ Completado</span>
     <% elsif progress %>
       <span class="badge bg-warning text-dark">En progreso</span>
@@ -11,10 +11,10 @@
 
   <h3 class="h5 mt-2"><%= challenge.title %></h3>
   <p><%= challenge.instructions %></p>
-  <p class="text-muted"><%= [challenge.level, challenge.topic].compact_blank.join(" · ") %></p>
+  <p class="text-muted"><%= challenge.level %> · <%= challenge.topic %></p>
 
   <div class="challenge-answer__actions">
-    <% if progress&.completed? %>
+    <% if progress && progress.completed %>
       <%= link_to "Ver solución", challenge_path(challenge), class: "btn btn-ghost" %>
       <%= link_to "Volver a practicar", challenge_path(challenge, practice: true), class: "btn btn-flat" %>
     <% elsif user_signed_in? %>

@@ -15,10 +15,10 @@
   <% end %>
 
   <% if user_signed_in? %>
-    <% if @repeat_success || (@progress&.completed? && !@practice) %>
+    <% if @repeat_success || (@progress && @progress.completed && !@practice) %>
       <section class="challenge-answer mt-4">
         <span class="badge bg-success">Completado</span>
-        <h2 class="h4 mt-2">🎉 ¡Lo lograste!</h2>
+        <h2 class="h4 mt-2">¡Lo lograste!</h2>
         <%= simple_format(h(@feedback || @progress.feedback)) %>
         <h3 class="h5">Tu solución</h3>
         <pre><code><%= @answer || @progress.answer %></code></pre>
@@ -28,7 +28,7 @@
         <%= render "completion_actions", progress: @progress %>
       </section>
     <% else %>
-      <% if @progress&.completed? %>
+      <% if @progress && @progress.completed %>
         <p class="mt-3">Estás practicando de nuevo. Tu primera solución sigue guardada.</p>
       <% end %>
       <%= render "answer_form" %>

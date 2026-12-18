@@ -4,9 +4,9 @@ class Chat < ApplicationRecord
   has_many :messages, dependent: :destroy
 
   def closed_for?(progress)
-    return false unless progress&.completed?
+    return false if progress.nil? || !progress.completed
 
-    # Los chats nuevos permiten practicar sin perder el logro anterior.
-    completed? || progress.completed_at.nil? || created_at <= progress.completed_at
+    # Un chat creado después de completar el ejercicio sirve para volver a practicar
+    completed || created_at <= progress.completed_at
   end
 end

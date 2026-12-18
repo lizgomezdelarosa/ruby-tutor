@@ -1,41 +1,58 @@
 class ChallengesController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
-  before_action :load_challenge, only: [:show, :review, :generate_next]
+  before_action :set_challenge, only: [:show, :review, :generate_next]
 
   def index
     @challenges = Challenge.visible_to(current_user).order(:id)
-    return unless user_signed_in?
 
-    @last_assessment = current_user.assessments.last
-    @progresses = current_user.challenge_progresses.index_by(&:challenge_id)
-    @completed, @pending = @challenges.partition do |challenge|
-      @progresses[challenge.id]&.completed?
+    if user_signed_in?
+      @last_assessment = current_user.assessments.last
+      @pending = []
+      @completed = []
+      @challenges.each do |challenge|
+        progress = challenge.progress_for(current_user)
+        if progress && progress.completed
+          @completed << challenge
+        else
+          @pending << challenge
+        end
+      end
     end
   end
 
   def show
-    return unless @progress && !@progress.completed?
-
-    @answer = @progress.answer
-    @feedback = @progress.feedback
+    if @progress && !@progress.completed
+      @answer = @progress.answer
+      @feedback = @progress.feedback
+    end
   end
 
   def review
-    @answer = params[:answer].to_s
+    @answer = params[:answer]
     if @answer.blank?
       @review_error = "Escribe tu respuesta antes de pedir una revisión."
-      return render :show, status: :unprocessable_entity
+      render :show, status: :unprocessable_entity
+      return
     end
 
-    result = ChallengeReviewer.new(@challenge, @answer).call
-    @progress ||= current_user.challenge_progresses.find_or_create_by!(challenge: @challenge)
-    @repeat_success = @progress.completed? && result["completed"]
-    @progress.record_review(@answer, result)
+    result = AiTutor.review(@challenge, @answer)
+    if result.nil?
+      @review_error = "Ruby Tutor no pudo revisar tu respuesta. Inténtalo de nuevo."
+      render :show, status: :service_unavailable
+      return
+    end
+
+    if @progress.nil?
+      @progress = ChallengeProgress.create(user: current_user, challenge: @challenge)
+    end
     @feedback = result["feedback"]
+    @repeat_success = @progress.completed && result["completed"]
+    first_time = @progress.save_review(@answer, result)
+    AiTutor.next_challenge(@progress) if first_time
 
-    return render :show unless result["completed"]
-
-    if @repeat_success
+    if !result["completed"]
+      render :show
+    elsif @repeat_success
       flash.now[:celebrate] = true
       flash.now[:mascot] = "¡Lo lograste de nuevo! 🎉"
       render :show
@@ -44,15 +61,10 @@ class ChallengesController < ApplicationController
       flash[:mascot] = "¡Lo lograste! 🎉 Ejercicio completado."
       redirect_to challenge_path(@challenge), status: :see_other
     end
-  rescue ChallengeAi::InvalidResult
-    @review_error = "Ruby Tutor no pudo revisar tu respuesta. Inténtalo de nuevo."
-    render :show, status: :service_unavailable
   end
 
   def generate_next
-    raise ActiveRecord::RecordNotFound unless @progress&.completed?
-
-    ChallengeGenerator.new(@progress).call
+    AiTutor.next_challenge(@progress) if @progress && @progress.completed
     redirect_to challenge_path(@challenge), status: :see_other
   end
 
@@ -85,13 +97,13 @@ class ChallengesController < ApplicationController
 
   private
 
-  def load_challenge
+  def set_challenge
     @challenge = Challenge.visible_to(current_user).find(params[:id])
-    return unless user_signed_in?
-
-    @chats = current_user.chats.where(challenge: @challenge)
-    @progress = current_user.challenge_progresses.find_by(challenge: @challenge)
-    @practice = params[:practice] == "true" || action_name == "review"
+    if user_signed_in?
+      @chats = current_user.chats.where(challenge: @challenge)
+      @progress = @challenge.progress_for(current_user)
+      @practice = params[:practice] == "true" || action_name == "review"
+    end
   end
 
   def challenge_params
