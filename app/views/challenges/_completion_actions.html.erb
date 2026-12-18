@@ -1,0 +1,13 @@
+<% if flash[:celebrate] %>
+  <div data-controller="confetti" data-turbo-temporary></div>
+<% end %>
+
+<div class="challenge-answer__actions">
+  <%= link_to "Volver a practicar", challenge_path(progress.challenge, practice: true), class: "btn btn-ghost" %>
+  <% if progress.next_challenge %>
+    <%= link_to "Siguiente ejercicio →", challenge_path(progress.next_challenge), class: "btn btn-flat" %>
+  <% else %>
+    <p class="mb-0">Tu logro está guardado. No pudimos generar el siguiente ejercicio.</p>
+    <%= button_to "Reintentar generación", generate_next_challenge_path(progress.challenge), class: "btn btn-flat" %>
+  <% end %>
+</div>

@@ -40,3 +40,18 @@
 .btn-challenge-review {
   --bs-btn-border-radius: 14px;
 }
+
+.challenge-answer {
+  overflow-wrap: anywhere;
+
+  pre {
+    padding: 16px;
+    background: #fdf7fa;
+    border-radius: 12px;
+    white-space: pre-wrap;
+  }
+
+  .challenge-answer__actions {
+    margin-top: 16px;
+  }
+}

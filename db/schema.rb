@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
     t.index ["user_id"], name: "index_assessments_on_user_id"
   end
 
+  create_table "challenge_progresses", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "challenge_id", null: false
+    t.text "answer"
+    t.text "feedback"
+    t.boolean "completed", default: false, null: false
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["challenge_id"], name: "index_challenge_progresses_on_challenge_id"
+    t.index ["user_id", "challenge_id"], name: "index_challenge_progresses_on_user_id_and_challenge_id", unique: true
+    t.index ["user_id"], name: "index_challenge_progresses_on_user_id"
+  end
+
   create_table "challenges", force: :cascade do |t|
     t.string "title"
     t.text "instructions"
@@ -38,6 +52,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "system_prompt"
+    t.bigint "source_progress_id"
+    t.index ["source_progress_id"], name: "index_challenges_on_source_progress_id", unique: true
     t.index ["user_id"], name: "index_challenges_on_user_id"
   end
 
@@ -75,6 +91,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000000) do
   end
 
   add_foreign_key "assessments", "users"
+  add_foreign_key "challenge_progresses", "challenges"
+  add_foreign_key "challenge_progresses", "users"
+  add_foreign_key "challenges", "challenge_progresses", column: "source_progress_id"
   add_foreign_key "challenges", "users"
   add_foreign_key "chats", "challenges"
   add_foreign_key "chats", "users"

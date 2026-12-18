@@ -24,7 +24,9 @@ class Assessment < ApplicationRecord
 
     # Start with assessed gaps, then offer unanswered topics in test order.
     ordered = [0, 1, nil].flat_map { |points| topics.keys.select { |topic| topics[topic] == points } }
-    Challenge.in_order_of(:topic, ordered).order(:id).first
+    Challenge.visible_to(user)
+             .where.not(id: user.challenge_progresses.where(completed: true).select(:challenge_id))
+             .in_order_of(:topic, ordered).order(:id).first
   end
 
   def diagnostic_level

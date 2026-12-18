@@ -1,39 +1,27 @@
 class MessagesController < ApplicationController
   before_action :authenticate_user!
 
-  SYSTEM_PROMPT = "Eres Ruby Tutor, un tutor de Ruby para principiantes. Ayuda al estudiante a resolver el ejercicio paso a paso, con preguntas y pistas, sin darle la solución completa. Responde en español, de forma corta y en texto simple, sin Markdown."
-
   def create
     @chat = current_user.chats.find(params[:chat_id])
-    @challenge = @chat.challenge
-    @message = Message.new(message_params)
-    @message.chat = @chat
-    @message.role = "user"
+    @progress = current_user.challenge_progresses.find_or_create_by!(challenge: @chat.challenge)
+    return redirect_to chat_path(@chat) if @chat.closed_for?(@progress)
 
-    if @message.save
-      begin
-        instructions = "#{SYSTEM_PROMPT}\n\nEjercicio: #{@challenge.title}\n#{@challenge.instructions}"
-        @ruby_llm_chat = RubyLLM.chat(protocol: :chat_completions)
-        build_conversation_history
-        response = @ruby_llm_chat.with_instructions(instructions).ask(@message.content)
-        Message.create(role: "assistant", content: response.content, chat: @chat)
-      rescue StandardError
-        Message.create(role: "assistant", content: "Uy, no pude responder en este momento. Intenta de nuevo en un minuto.", chat: @chat)
-      end
-      redirect_to chat_path(@chat)
-    else
-      render "chats/show", status: :unprocessable_entity
-    end
+    @message = @chat.messages.build(message_params)
+    @message.role = "user"
+    return render "chats/show", status: :unprocessable_entity unless @message.save
+
+    history = @chat.messages.where.not(id: @message.id).order(:id).pluck(:role, :content)
+    result = ChallengeReviewer.new(@chat.challenge, @message.content, history: history).call
+    @progress.record_review(@message.content, result, chat: @chat)
+    flash[:celebrate] = true if result["completed"]
+    @chat.messages.create!(role: "assistant", content: result["feedback"])
+    redirect_to chat_path(@chat), status: :see_other
+  rescue ChallengeAi::InvalidResult
+    @chat.messages.create!(role: "assistant", content: "No pude revisar tu mensaje. Inténtalo de nuevo.")
+    redirect_to chat_path(@chat), status: :see_other
   end
 
   private
-
-  def build_conversation_history
-    @chat.messages.each do |message|
-      next if message.id == @message.id
-      @ruby_llm_chat.add_message(role: message.role, content: message.content)
-    end
-  end
 
   def message_params
     params.require(:message).permit(:content)

@@ -1,12 +1,12 @@
 <div class="container mt-4">
-<% if user_signed_in? %>
-  <% ultimo_test = Assessment.where(user: current_user).last %>
-  <% if ultimo_test %>
-    <%= link_to "← Volver a mis resultados", assessment_path(ultimo_test), class: "btn btn-outline-secondary mb-3" %>
+  <% if user_signed_in? %>
+    <% ultimo_test = current_user.assessments.last %>
+    <% if ultimo_test %>
+      <%= link_to "← Volver a mis resultados", assessment_path(ultimo_test), class: "btn btn-outline-secondary mb-3" %>
+    <% end %>
   <% end %>
-<% end %>
 
-  <div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
     <h1>Ejercicios de programación</h1>
     <% if user_signed_in? %>
       <div>
@@ -16,16 +16,25 @@
     <% end %>
   </div>
 
-  <% @challenges.each do |challenge| %>
-    <div class="card mb-3">
-      <div class="card-body">
-        <h2><%= challenge.title %></h2>
-        <p><%= challenge.instructions %></p>
-        <p>Nivel: <%= challenge.level %></p>
-        <p>Tema: <%= challenge.topic %></p>
+  <% if user_signed_in? %>
+    <h2 class="h4 mt-4">Por hacer (<%= @pending.size %>)</h2>
+    <% if @pending.empty? %>
+      <p>No tienes ejercicios pendientes.</p>
+    <% end %>
+    <% @pending.each do |challenge| %>
+      <%= render "challenge_card", challenge: challenge, progress: @progresses[challenge.id] %>
+    <% end %>
 
-        <%= link_to "Ver ejercicio", challenge_path(challenge) %>
-      </div>
-    </div>
+    <h2 class="h4 mt-4">Completados (<%= @completed.size %>)</h2>
+    <% if @completed.empty? %>
+      <p>Aquí aparecerán los ejercicios que completes.</p>
+    <% end %>
+    <% @completed.each do |challenge| %>
+      <%= render "challenge_card", challenge: challenge, progress: @progresses[challenge.id] %>
+    <% end %>
+  <% else %>
+    <% @challenges.each do |challenge| %>
+      <%= render "challenge_card", challenge: challenge, progress: nil %>
+    <% end %>
   <% end %>
 </div>

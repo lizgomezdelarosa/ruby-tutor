@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   resources :challenges, only: [:index, :show, :new, :create, :edit, :update] do
     post :review, on: :member
+    post :generate_next, on: :member
   end
   resources :assessments, only: [:new, :create, :show]
 
@@ -11,7 +12,7 @@ Rails.application.routes.draw do
     resources :chats, only: [:create]
   end
 
-  resources :chats, only: [:show, :update] do
+  resources :chats, only: [:show] do
     resources :messages, only: [:create]
   end
 

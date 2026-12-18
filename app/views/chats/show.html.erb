@@ -13,16 +13,15 @@
     <% end %>
   </div>
 
-  <%= simple_form_for [@chat, @message] do |f| %>
-    <%= f.input :content, label: "Tu pregunta", required: true, placeholder: "¿Por dónde empiezo con este ejercicio?" %>
-    <%= f.button :submit, "Preguntar a Ruby Tutor", class: "btn btn-flat" %>
-  <% end %>
-
-  <div class="mt-3">
-    <% if @chat.completed %>
-      <span class="badge bg-success">✅ Completado</span>
-    <% else %>
-      <%= button_to "Marcar como completado", chat_path(@chat), method: :patch, class: "btn btn-ghost" %>
+  <% if @chat.closed_for?(@progress) %>
+    <section class="challenge-answer mt-3">
+      <h2 class="h4">🎉 ¡Ejercicio completado!</h2>
+      <%= render "challenges/completion_actions", progress: @progress %>
+    </section>
+  <% else %>
+    <%= simple_form_for [@chat, @message] do |f| %>
+      <%= f.input :content, label: "Tu pregunta o solución", required: true, placeholder: "¿Por dónde empiezo con este ejercicio?" %>
+      <%= f.button :submit, "Enviar a Ruby Tutor", class: "btn btn-flat" %>
     <% end %>
-  </div>
+  <% end %>
 </div>
