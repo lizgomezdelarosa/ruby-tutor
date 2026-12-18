@@ -15,7 +15,7 @@
 
   <% if @chat.closed_for?(@progress) %>
     <section class="challenge-answer mt-3">
-      <h2 class="h4">🎉 ¡Ejercicio completado!</h2>
+      <h2 class="h4">¡Ejercicio completado!</h2>
       <%= render "challenges/completion_actions", progress: @progress %>
     </section>
   <% else %>

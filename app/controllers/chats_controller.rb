@@ -16,7 +16,7 @@ class ChatsController < ApplicationController
 
   def show
     @chat = current_user.chats.find(params[:id])
-    @progress = current_user.challenge_progresses.find_by(challenge: @chat.challenge)
+    @progress = @chat.challenge.progress_for(current_user)
     @message = Message.new
   end
 end

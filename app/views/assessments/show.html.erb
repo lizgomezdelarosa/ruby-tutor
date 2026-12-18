@@ -6,25 +6,25 @@
 
   <div class="results-card text-center">
     <% if @answered_count.zero? %>
-      <h3>🌱 ¡Empecemos desde cero!</h3>
+      <h3>¡Empecemos desde cero!</h3>
       <p>Siempre es un buen momento para aprender Ruby.</p>
     <% elsif @assessment.score.nil? %>
-      <p>⏳ Tu calificación está pendiente.</p>
+      <p>Tu calificación está pendiente.</p>
     <% else %>
       <div class="results-score">
         <%= @assessment.score %><span>/10</span>
       </div>
 
       <% if @answered_count < 4 %>
-        <h4>🌱 Descubriendo tu nivel</h4>
+        <h4>Todavía no sabemos tu nivel</h4>
         <p class="text-muted">Responde al menos 4 preguntas para descubrir tu nivel.</p>
       <% else %>
-        <h4>💎 Nivel: <%= @assessment.diagnostic_level %></h4>
+        <h4>Nivel: <%= @assessment.diagnostic_level %></h4>
       <% end %>
     <% end %>
     <% if @assessment.score %>
-  <div data-controller="confetti"></div>
-<% end %>
+      <div data-controller="confetti"></div>
+    <% end %>
 
     <div class="results-progress">
       <div class="progress-bar-fill" style="width: <%= @answered_count * 20 %>%;"></div>
@@ -34,12 +34,11 @@
 
   <% if @topic_scores.present? %>
     <div class="results-card">
-      <h3 class="mb-4">📊 Tus habilidades en Ruby</h3>
+      <h3 class="mb-4">Tus resultados por tema</h3>
 
       <% @topic_scores.each do |topic, points| %>
         <div class="topic-row">
           <div class="topic-name">
-            <span><%= topic_emoji(topic) %></span>
             <strong><%= topic %></strong>
           </div>
           <div class="topic-result">
@@ -54,35 +53,32 @@
 
     <% if @recommended_challenge %>
       <div class="mission-card">
-        <h2>🚀 ¡Tu próxima misión!</h2>
+        <h2>Tu próximo ejercicio</h2>
 
         <div class="tutor-message">
-          <strong>💎 Ruby Tutor dice:</strong>
+          <strong>Ruby Tutor 💎 dice:</strong>
           <p class="mb-0"><%= tutor_message(@recommended_challenge.topic) %></p>
         </div>
 
-        <h4>
-          <%= topic_emoji(@recommended_challenge.topic) %>
-          <%= @recommended_challenge.title %>
-        </h4>
+        <h4><%= @recommended_challenge.title %></h4>
         <p><%= @recommended_challenge.instructions %></p>
-        <p class="mission-level">🏷️ <%= @recommended_challenge.level %></p>
+        <p class="mission-level"><%= @recommended_challenge.level %></p>
 
-        <%= link_to "🚀 ¡Acepto el reto!", challenge_path(@recommended_challenge),
+        <%= link_to "Empezar ejercicio", challenge_path(@recommended_challenge),
                     class: "btn btn-flat mission-button" %>
       </div>
     <% elsif @assessment.score == 10 %>
       <div class="results-card text-center">
-        <h2>🏆 ¡Puntuación perfecta!</h2>
-        <p>¡Dominaste todos los temas! Es hora de explorar nuevos desafíos.</p>
+        <h2>¡Puntaje perfecto!</h2>
+        <p>Respondiste bien todos los temas. Prueba los ejercicios para seguir practicando.</p>
       </div>
     <% else %>
-      <p class="text-center">💎 ¡Sigue explorando nuevos ejercicios!</p>
+      <p class="text-center">Sigue practicando con los ejercicios.</p>
     <% end %>
   <% end %>
 
   <div class="results-actions">
-    <%= link_to "🔄 Repetir el test", new_assessment_path, class: "btn btn-ghost" %>
-    <%= link_to "📚 Explorar ejercicios", challenges_path, class: "btn btn-ghost" %>
+    <%= link_to "Repetir el test", new_assessment_path, class: "btn btn-ghost" %>
+    <%= link_to "Ver ejercicios", challenges_path, class: "btn btn-ghost" %>
   </div>
 </section>

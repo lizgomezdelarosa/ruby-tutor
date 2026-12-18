@@ -3,22 +3,32 @@ class MessagesController < ApplicationController
 
   def create
     @chat = current_user.chats.find(params[:chat_id])
-    @progress = current_user.challenge_progresses.find_or_create_by!(challenge: @chat.challenge)
-    return redirect_to chat_path(@chat) if @chat.closed_for?(@progress)
+    @progress = current_user.challenge_progresses.find_or_create_by(challenge: @chat.challenge)
+    if @chat.closed_for?(@progress)
+      redirect_to chat_path(@chat)
+      return
+    end
 
-    @message = @chat.messages.build(message_params)
+    @message = Message.new(message_params)
+    @message.chat = @chat
     @message.role = "user"
-    return render "chats/show", status: :unprocessable_entity unless @message.save
 
-    history = @chat.messages.where.not(id: @message.id).order(:id).pluck(:role, :content)
-    result = ChallengeReviewer.new(@chat.challenge, @message.content, history: history).call
-    @progress.record_review(@message.content, result, chat: @chat)
-    flash[:celebrate] = true if result["completed"]
-    @chat.messages.create!(role: "assistant", content: result["feedback"])
-    redirect_to chat_path(@chat), status: :see_other
-  rescue ChallengeAi::InvalidResult
-    @chat.messages.create!(role: "assistant", content: "No pude revisar tu mensaje. Inténtalo de nuevo.")
-    redirect_to chat_path(@chat), status: :see_other
+    if @message.save
+      history = @chat.messages.where.not(id: @message.id)
+      result = AiTutor.review(@chat.challenge, @message.content, history)
+
+      if result
+        first_time = @progress.save_review(@message.content, result, true)
+        AiTutor.next_challenge(@progress) if first_time
+        flash[:celebrate] = true if result["completed"]
+        Message.create(role: "assistant", content: result["feedback"], chat: @chat)
+      else
+        Message.create(role: "assistant", content: "Uy, no pude responder en este momento. Intenta de nuevo.", chat: @chat)
+      end
+      redirect_to chat_path(@chat), status: :see_other
+    else
+      render "chats/show", status: :unprocessable_entity
+    end
   end
 
   private

@@ -1,6 +1,6 @@
 <section class="challenge-answer mt-4">
   <h2 class="h4">Tu respuesta</h2>
-  <%= form_with url: review_challenge_path(@challenge, practice: @progress&.completed?), id: "challenge-review-form", data: { turbo: false } do %>
+  <%= form_with url: review_challenge_path(@challenge), id: "challenge-review-form", data: { turbo: false } do %>
     <div class="mb-3">
       <%= label_tag :answer, "Escribe tu código Ruby", class: "form-label" %>
       <%= text_area_tag :answer, @answer, rows: 8, required: true,
