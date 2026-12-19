@@ -14,24 +14,39 @@ class MessagesController < ApplicationController
     @message.role = "user"
 
     if @message.save
-      history = @chat.messages.where.not(id: @message.id)
+      history = @chat.messages.where.not(id: @message.id).order(:id)
       result = AiTutor.review(@chat.challenge, @message.content, history)
 
       if result
+        @repeat_success = @progress.completed
         first_time = @progress.save_review(@message.content, result, true)
         AiTutor.next_challenge(@progress) if first_time
-        flash[:celebrate] = true if result["completed"]
         Message.create(role: "assistant", content: result["feedback"], chat: @chat)
+        if result["completed"]
+          return render_solution(result) if turbo_frame_request_id == "help_chat"
+          flash[:celebrate] = true
+        end
       else
         Message.create(role: "assistant", content: "Uy, no pude responder en este momento. Intenta de nuevo.", chat: @chat)
       end
       redirect_to chat_path(@chat), status: :see_other
+    elsif turbo_frame_request_id == "help_chat"
+      render partial: "chats/panel", status: :unprocessable_entity
     else
       render "chats/show", status: :unprocessable_entity
     end
   end
 
   private
+
+  def render_solution(result)
+    @challenge = @chat.challenge
+    @chats = current_user.chats.where(challenge: @challenge)
+    @answer = @message.content
+    @feedback = result["feedback"]
+    flash.now[:celebrate] = true
+    render turbo_stream: turbo_stream.update("exercise", partial: "challenges/workspace")
+  end
 
   def message_params
     params.require(:message).permit(:content)

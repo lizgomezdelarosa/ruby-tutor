@@ -1,25 +1,23 @@
-<section class="challenge-answer mt-4">
-  <h2 class="h4">Tu respuesta</h2>
-  <%= form_with url: review_challenge_path(@challenge), id: "challenge-review-form", data: { turbo: false } do %>
-    <div class="mb-3">
-      <%= label_tag :answer, "Escribe tu código Ruby", class: "form-label" %>
-      <%= text_area_tag :answer, @answer, rows: 8, required: true,
-                        spellcheck: false, class: "form-control font-monospace challenge-answer__input" %>
-    </div>
+<section class="challenge-answer">
+  <h2 class="h4">Tu código</h2>
+  <% if @progress&.completed %>
+    <p>Estás practicando de nuevo. Tu primera solución sigue guardada.</p>
   <% end %>
-
-  <div class="challenge-answer__actions">
-    <%= submit_tag "Revisar con Ruby Tutor", class: "btn btn-flat", form: "challenge-review-form" %>
-    <%= button_to "Pedir ayuda a Ruby Tutor", challenge_chats_path(@challenge), method: :post,
-                  class: "btn btn-flat", form: { class: "ms-auto" } %>
-  </div>
-
-  <% if @review_error %>
-    <p class="alert alert-warning mt-3" role="alert"><%= @review_error %></p>
-  <% elsif @feedback.present? %>
-    <div class="border rounded p-3 mt-3">
-      <h3 class="h5">Revisión de Ruby Tutor</h3>
-      <%= simple_format(h(@feedback)) %>
+  <%= form_with url: review_challenge_path(@challenge), id: "challenge-review-form",
+                data: { controller: "ruby-editor",
+                        ruby_editor_key_value: "ruby-tutor:#{current_user.id}:#{@challenge.id}:#{@progress&.completed ? 'practice' : 'answer'}",
+                        ruby_editor_restore_value: request.get?,
+                        action: "submit->ruby-editor#review turbo:submit-end->ruby-editor#reset turbo:before-cache@document->ruby-editor#disconnect pageshow@window->ruby-editor#reset" } do %>
+    <div class="ruby-code">
+      <div class="ruby-code__title">solucion.rb</div>
+      <div data-ruby-editor-target="host"></div>
+      <%= text_area_tag :answer, @answer, rows: 10, required: true, spellcheck: false,
+                        aria: { label: "Escribe tu código Ruby" }, data: { ruby_editor_target: "input", action: "input->ruby-editor#save" },
+                        class: "form-control font-monospace challenge-answer__input" %>
+    </div>
+    <div class="challenge-answer__actions">
+      <small role="status" data-ruby-editor-target="status"></small>
+      <button type="submit" class="btn btn-flat" data-ruby-editor-target="button">Revisar código →</button>
     </div>
   <% end %>
 </section>

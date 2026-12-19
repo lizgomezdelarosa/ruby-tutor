@@ -1,0 +1,41 @@
+<%= turbo_frame_tag "help_chat" do %>
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <strong>Rubí · #<%= @chat.id %></strong>
+    <%= button_to "Nuevo chat", challenge_chats_path(@chat.challenge), class: "btn btn-sm btn-outline-danger" %>
+  </div>
+  <details class="mb-2">
+    <summary>Mis conversaciones</summary>
+    <%= render "chats/history", chats: current_user.chats.where(challenge: @chat.challenge) %>
+  </details>
+  <div class="chat-messages" data-controller="chat-scroll" role="log" aria-label="Conversación con Rubí">
+    <% messages = @chat.messages.order(:id).to_a %>
+    <% if messages.empty? %>
+      <p class="help-bubble">¡Hola! Soy Rubí. ¿En qué parte del ejercicio necesitas ayuda?</p>
+    <% end %>
+    <% messages.each do |message| %>
+      <div class="help-bubble <%= "help-bubble--user" if message.role == "user" %>">
+        <strong><%= message.role == "user" ? "Tú" : "Rubí" %></strong>
+        <div><%= message.content %></div>
+      </div>
+    <% end %>
+  </div>
+  <% if @chat.closed_for?(@progress) %>
+    <p>Esta conversación está cerrada.</p>
+  <% elsif messages.count { |m| m.role == "user" } >= Message::MAX_USER_MESSAGES %>
+    <p role="status">Llegaste al límite de preguntas. Pulsa «Nuevo chat» para continuar.</p>
+  <% else %>
+    <%= form_with model: [@chat, @message] do |form| %>
+      <%= form.label :content, "Tu pregunta o solución", class: "form-label" %>
+      <%= form.text_area :content, required: true, rows: 2, class: "form-control",
+                         placeholder: "¿Por dónde empiezo?",
+                         data: { action: "keydown->help-panel#sendMessage" } %>
+      <% if @message.errors.any? %>
+        <p role="alert">Escribe una pregunta o solución.</p>
+      <% end %>
+      <div class="d-flex gap-2 align-items-center justify-content-end mt-2">
+        <span role="status" class="help-wait">Rubí está pensando…</span>
+        <%= form.button "Enviar", class: "btn btn-flat" %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>
