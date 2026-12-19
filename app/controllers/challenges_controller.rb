@@ -31,14 +31,14 @@ class ChallengesController < ApplicationController
     @answer = params[:answer]
     if @answer.blank?
       @review_error = "Escribe tu respuesta antes de pedir una revisión."
-      render :show, status: :unprocessable_entity
+      render_feedback(:unprocessable_entity)
       return
     end
 
     result = AiTutor.review(@challenge, @answer)
     if result.nil?
       @review_error = "Ruby Tutor no pudo revisar tu respuesta. Inténtalo de nuevo."
-      render :show, status: :service_unavailable
+      render_feedback(:service_unavailable)
       return
     end
 
@@ -51,7 +51,11 @@ class ChallengesController < ApplicationController
     AiTutor.next_challenge(@progress) if first_time
 
     if !result["completed"]
-      render :show
+      render_feedback
+    elsif request.format.turbo_stream?
+      flash.now[:celebrate] = true
+      @practice = false
+      render turbo_stream: turbo_stream.update("exercise", partial: "challenges/workspace")
     elsif @repeat_success
       flash.now[:celebrate] = true
       flash.now[:mascot] = "¡Lo lograste de nuevo! 🎉"
@@ -97,8 +101,24 @@ class ChallengesController < ApplicationController
 
   private
 
+  def render_feedback(status = :ok)
+    respond_to do |format|
+      format.html { render :show, status: status }
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.update("review-feedback", partial: "challenges/feedback"), status: status
+      end
+    end
+  end
+
   def set_challenge
-    @challenge = Challenge.visible_to(current_user).find(params[:id])
+    @challenge = Challenge.visible_to(current_user).find_by(id: params[:id])
+    unless @challenge
+      return authenticate_user! unless user_signed_in?
+
+      redirect_to challenges_path, alert: "Este ejercicio no está disponible para tu cuenta.", status: :see_other
+      return
+    end
+
     if user_signed_in?
       @chats = current_user.chats.where(challenge: @challenge)
       @progress = @challenge.progress_for(current_user)

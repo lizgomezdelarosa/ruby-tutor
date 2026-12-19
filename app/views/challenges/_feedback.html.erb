@@ -1,0 +1,8 @@
+<% if @review_error %>
+  <p class="challenge-review alert alert-danger" role="alert"><%= @review_error %></p>
+<% elsif @feedback.present? %>
+  <section class="challenge-review challenge-answer border-info">
+    <h2 class="h5">Revisión de Rubí</h2>
+    <%= simple_format(h(@feedback)) %>
+  </section>
+<% end %>

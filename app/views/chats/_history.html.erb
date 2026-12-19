@@ -1,0 +1,8 @@
+<ul class="list-group my-2">
+  <% chats.order(id: :desc).each do |chat| %>
+    <li class="list-group-item">
+      <%= link_to "Chat del #{chat.created_at.strftime('%d/%m a las %H:%M')} · ##{chat.id}", chat_path(chat) %>
+      <small><%= chat.closed_for?(@progress) ? "Completado" : "En progreso" %></small>
+    </li>
+  <% end %>
+</ul>

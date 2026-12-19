@@ -1,0 +1,15 @@
+<section class="challenge-answer mt-4 border-success"
+         <% if flash[:celebrate] %>
+           data-controller="ruby-editor" data-ruby-editor-clear-value="true"
+           data-ruby-editor-key-value="ruby-tutor:<%= current_user.id %>:<%= @challenge.id %>:<%= @repeat_success ? "practice" : "answer" %>"
+         <% end %>>
+  <span class="badge bg-success">Completado</span>
+  <h2 class="h4 mt-2">¡Lo lograste!</h2>
+  <%= simple_format(h(@feedback || @progress.feedback)) %>
+  <h3 class="h5">Tu solución</h3>
+  <pre><code><%= @answer || @progress.answer %></code></pre>
+  <% if @repeat_success %>
+    <%= link_to "Ver mi primera solución", challenge_path(@challenge) %>
+  <% end %>
+  <%= render "challenges/completion_actions", progress: @progress %>
+</section>

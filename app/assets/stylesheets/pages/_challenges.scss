@@ -55,3 +55,108 @@
     margin-top: 16px;
   }
 }
+
+.challenge-workspace {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+
+  @media (min-width: 992px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .challenge-review {
+    max-width: none;
+    border-left-width: 5px;
+  }
+}
+
+.challenge-instructions {
+  white-space: pre-wrap;
+}
+
+.ruby-code {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #282c34;
+  color: #e3e7ef;
+
+  &:focus-within {
+    box-shadow: 0 0 0 3px rgba($mascot-ruby, 0.4);
+  }
+
+  .ruby-code__title {
+    padding: 10px 16px;
+    font: 14px monospace;
+    background: #1c2028;
+  }
+
+  .cm-editor {
+    height: clamp(260px, 40vh, 520px);
+    font-size: 16px;
+  }
+
+  .cm-scroller {
+    line-height: 1.6;
+    overflow: auto;
+  }
+}
+
+.challenge-workspace #review-feedback {
+  grid-column: 1 / -1;
+
+  &:empty { display: none; }
+}
+
+.help-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #ead9e0;
+
+  button {
+    padding: 8px;
+    background: transparent;
+    color: #624653;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+  }
+
+  button[aria-pressed="true"] {
+    color: #a82a24;
+    border-color: currentColor;
+  }
+}
+
+#help_chat {
+  .chat-messages {
+    max-height: clamp(180px, 33vh, 400px);
+  }
+
+  .help-bubble {
+    width: fit-content;
+    max-width: 93%;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 14px 14px 14px 3px;
+    background: #fdf1f5;
+
+    div { white-space: pre-wrap; }
+  }
+
+  .help-bubble--user {
+    margin-left: auto;
+    background: #edf1f7;
+    border-radius: 14px 14px 3px 14px;
+  }
+
+  form:not([aria-busy="true"]) .help-wait { display: none; }
+
+  details ul {
+    max-height: 160px;
+    overflow-y: auto;
+  }
+}
