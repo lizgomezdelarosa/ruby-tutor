@@ -1,0 +1,28 @@
+<div class="container-lg mt-3">
+  <button class="btn btn-outline-danger" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#topic-menu" aria-controls="topic-menu">
+    <span aria-hidden="true">☰</span> Temas
+  </button>
+</div>
+
+<aside class="offcanvas offcanvas-start" id="topic-menu" tabindex="-1" aria-labelledby="topic-title">
+  <div class="offcanvas-header">
+    <h2 id="topic-title" class="offcanvas-title h5">Temas de Ruby</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar temas"></button>
+  </div>
+  <nav class="offcanvas-body text-break" aria-label="Ejercicios por tema">
+    <%= link_to "Todos los ejercicios", challenges_path, class: "link-danger" %>
+    <% exercises = @challenges || Challenge.visible_to(current_user).select(:id, :title, :topic).order(:id) %>
+    <% exercises.group_by { |exercise| exercise.topic.to_s.strip.presence || "Otros" }.each do |topic, items| %>
+      <details name="exercise-topics" class="mt-3" <%= "open" if items.include?(@challenge) %>>
+        <summary class="fw-bold"><%= topic %></summary>
+        <% items.each do |exercise| %>
+          <% current = exercise == @challenge %>
+          <%= link_to exercise.title, challenge_path(exercise),
+                      class: "d-block py-2 ps-3 text-decoration-none #{current ? 'text-danger fw-bold' : 'text-dark'}",
+                      aria: { current: ("page" if current) } %>
+        <% end %>
+      </details>
+    <% end %>
+  </nav>
+</aside>
