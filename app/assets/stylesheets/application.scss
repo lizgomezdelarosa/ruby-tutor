@@ -10,3 +10,230 @@
 // Your CSS partials
 @import "components/index";
 @import "pages/index";
+
+
+
+
+/* RUBY TUTOR - HOME */
+
+.ruby-home {
+  background-color: #fff9fb;
+  color: #70243f;
+}
+
+/* HERO */
+
+.hero-section {
+  background: linear-gradient(135deg, #fff0f5, #f9dce8);
+  padding: 110px 20px 90px;
+  border-radius: 0 0 40px 40px;
+}
+
+.hero-label {
+  display: inline-block;
+  background-color: white;
+  color: #c83e70;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero-section h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: 800;
+  color: #70243f;
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+.hero-section h1 span {
+  color: #c83e70;
+  display: block;
+}
+
+.hero-description {
+  color: #795767;
+  font-size: 18px;
+  max-width: 650px;
+  margin: 0 auto 35px;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* BOTONES */
+
+.btn-pink {
+  background-color: #c83e70;
+  color: white;
+  border-radius: 12px;
+  padding: 13px 25px;
+  font-weight: 600;
+  border: 2px solid #c83e70;
+}
+
+.btn-pink:hover {
+  background-color: #a82e5c;
+  color: white;
+  border-color: #a82e5c;
+}
+
+.btn-outline-pink {
+  background-color: white;
+  color: #c83e70;
+  border: 2px solid #c83e70;
+  border-radius: 12px;
+  padding: 13px 25px;
+  font-weight: 600;
+}
+
+.btn-outline-pink:hover {
+  background-color: #c83e70;
+  color: white;
+}
+
+/* ETIQUETAS */
+
+.hero-decoration {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 55px;
+}
+
+.hero-decoration span {
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 10px 22px;
+  border-radius: 10px;
+  color: #a82e5c;
+  font-weight: 600;
+}
+
+/* BENEFICIOS */
+
+.features-section {
+  padding: 85px 20px;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: #c83e70;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  color: #70243f;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #795767;
+}
+
+.feature-card {
+  background-color: white;
+  padding: 35px 25px;
+  height: 100%;
+  border-radius: 20px;
+  border: 1px solid #f5dce6;
+  box-shadow: 0 8px 25px rgba(112, 36, 63, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+}
+
+.feature-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  color: #70243f;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #795767;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+
+.btn-primary {
+  --bs-btn-bg: #c83e70;
+  --bs-btn-border-color: #c83e70;
+  --bs-btn-hover-bg: #a82e5c;
+  --bs-btn-hover-border-color: #a82e5c;
+  --bs-btn-active-bg: #a82e5c;
+  --bs-btn-active-border-color: #a82e5c;
+  --bs-btn-disabled-bg: #c83e70;
+  --bs-btn-disabled-border-color: #c83e70;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #c83e70;
+  --bs-btn-border-color: #c83e70;
+  --bs-btn-hover-bg: #c83e70;
+  --bs-btn-hover-border-color: #c83e70;
+  --bs-btn-active-bg: #c83e70;
+  --bs-btn-active-border-color: #c83e70;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.badge.bg-primary,
+.progress-bar {
+  background-color: #c83e70 !important;
+}
+
+.btn-flat {
+  background-color: #c83e70;
+  color: white;
+  border: 2px solid #c83e70;
+  border-radius: 12px;
+  font-weight: 600;
+
+  &:hover,
+  &:focus {
+    background-color: #a82e5c;
+    border-color: #a82e5c;
+    color: white;
+  }
+}
+
+.btn-ghost {
+  background-color: white;
+  color: #c83e70;
+  border: 2px solid #c83e70;
+  border-radius: 12px;
+  font-weight: 600;
+
+  &:hover,
+  &:focus {
+    background-color: #c83e70;
+    border-color: #c83e70;
+    color: white;
+  }
+}
