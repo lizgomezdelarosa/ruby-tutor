@@ -1,0 +1,43 @@
+.coder-avatar {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto 16px;
+}
+
+.coder-hand {
+  animation: coder-type 0.35s ease-in-out infinite alternate;
+}
+
+.coder-hand--right {
+  animation-delay: 0.18s;
+}
+
+.coder-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coder-blink 4s infinite;
+}
+
+.coder-chip {
+  animation: coder-float 3s ease-in-out infinite;
+}
+
+.coder-chip--slow {
+  animation-duration: 4.5s;
+}
+
+@keyframes coder-type {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+
+@keyframes coder-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+@keyframes coder-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

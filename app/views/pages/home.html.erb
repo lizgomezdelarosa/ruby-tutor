@@ -1,17 +1,105 @@
-<div class="banner">
-  <div class="container text-center">
-    <h1>Ruby Tutor</h1>
-    <p>Aprende Ruby paso a paso con tu asistente de IA</p>
+<div class="ruby-home">
 
-    <% if user_signed_in? %>
-      <% if @last_assessment %>
-        <%= link_to "Ver mis resultados", assessment_path(@last_assessment), class: "btn btn-gradient btn-lg" %>
-      <% else %>
-        <%= link_to "Hacer mi test", new_assessment_path, class: "btn btn-gradient btn-lg" %>
-      <% end %>
-      <%= link_to "Ver ejercicios", challenges_path, class: "btn btn-light btn-lg" %>
-    <% else %>
-      <%= link_to "Empezar", new_user_registration_path, class: "btn btn-gradient btn-lg" %>
-    <% end %>
-  </div>
+  <!-- Sección principal -->
+  <section class="hero-section">
+    <div class="container text-center">
+
+    <div class="container text-center">
+
+      <%= render "shared/coder_avatar" %>
+      <span class="hero-label">
+        ✨ TU ESPACIO PARA APRENDER PROGRAMACIÓN
+      </span>
+
+      <h1>
+        Aprende a programar,
+        <span>un paso a la vez.</span>
+      </h1>
+
+      <p class="hero-description">
+        Descubre el mundo de Ruby, practica con ejercicios
+        y aprende con la ayuda de tu propio asistente de IA.
+      </p>
+
+      <div class="hero-buttons">
+        <% if user_signed_in? %>
+          <% if @last_assessment %>
+            <%= link_to "Ver mis resultados",
+                assessment_path(@last_assessment),
+                class: "btn btn-pink btn-lg" %>
+          <% else %>
+            <%= link_to "Hacer mi test",
+                new_assessment_path,
+                class: "btn btn-pink btn-lg" %>
+          <% end %>
+
+          <%= link_to "Ver ejercicios",
+              challenges_path,
+              class: "btn btn-outline-pink btn-lg" %>
+        <% else %>
+          <%= link_to "Comenzar a aprender",
+              new_user_registration_path,
+              class: "btn btn-pink btn-lg" %>
+        <% end %>
+      </div>
+
+      <div class="hero-decoration">
+        <span>Ruby</span>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sección de beneficios -->
+  <section class="features-section">
+    <div class="container">
+
+      <div class="section-heading text-center">
+        <span>¿POR QUÉ RUBY TUTOR?</span>
+        <h2>Aprender programación puede ser más fácil</h2>
+        <p>Todo lo que necesitas para avanzar a tu ritmo.</p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>Aprende practicando</h3>
+            <p>
+              Resuelve ejercicios y fortalece tus conocimientos
+              de programación.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Asistente de IA</h3>
+            <p>
+              Obtén explicaciones y orientación mientras
+              aprendes nuevos conceptos.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Observa tu progreso</h3>
+            <p>
+              Consulta tus resultados y descubre cuánto
+              has avanzado.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
 </div>
