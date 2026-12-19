@@ -1,0 +1,39 @@
+<% solved = @repeat_success || (@progress&.completed && !@practice) %>
+<% editing = user_signed_in? && !solved %>
+<div class="<%= "challenge-workspace" if editing %>">
+  <section class="challenge-answer" data-controller="help-panel" data-action="turbo:submit-end->help-panel#finish">
+    <% if editing %>
+      <div class="help-tabs" role="group" aria-label="Panel del ejercicio">
+        <button type="button" aria-pressed="true" aria-controls="instructions"
+                data-help-panel-target="instructionsButton" data-action="help-panel#instructions">Instrucciones</button>
+        <%= button_to "Pedir ayuda a Rubí", challenge_chats_path(@challenge),
+                      params: { resume: true }, aria: { pressed: false, controls: "help_chat" },
+                      data: { help_panel_target: "chatButton" },
+                      form: { data: { turbo_frame: "help_chat", action: "submit->help-panel#chat" } } %>
+      </div>
+      <p hidden role="alert" data-help-panel-target="error">No se pudo conectar con Rubí. Inténtalo de nuevo.</p>
+      <%= turbo_frame_tag "help_chat", hidden: true, data: { help_panel_target: "chat", action: "turbo:frame-load->help-panel#loaded" } do %>
+        <p role="status">Abriendo la conversación…</p>
+      <% end %>
+    <% else %>
+      <h2 class="h4">Instrucciones</h2>
+    <% end %>
+    <p id="instructions" class="challenge-instructions" data-help-panel-target="instructions"><%= @challenge.instructions %></p>
+  </section>
+  <% if editing %>
+    <%= render "challenges/answer_form" %>
+    <div id="review-feedback" aria-live="polite"><%= render "challenges/feedback" %></div>
+  <% end %>
+</div>
+
+<% if solved %>
+  <%= render "challenges/solution" %>
+  <% if @chats.present? %>
+    <details class="mt-4">
+      <summary>Mis chats sobre este ejercicio</summary>
+      <%= render "chats/history", chats: @chats %>
+    </details>
+  <% end %>
+<% elsif !user_signed_in? %>
+  <p class="mt-4"><%= link_to "Inicia sesión", new_user_session_path %> para practicar este ejercicio con Ruby Tutor.</p>
+<% end %>
